@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Actualizar <lastmod> cuando cambie la página. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://jrpremios.com.ar/</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://jrpremios.com.ar/img/libertadores.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/liga.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/argentina.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/copa-maradona.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/suruga-bank.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/intercontinental.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/supercopa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/sudamericana.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/conmebol.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/campeon-liga.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/copa-argentina-ca.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/supercopa-internacional.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/copa-del-rey.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/corporativo-cocacola-1.png</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/corporativo-cocacola-2.png</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/corporativo-cocacola-3.png</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/hero-trofeo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/taller.jpg</image:loc></image:image>
+    <image:image><image:loc>https://jrpremios.com.ar/img/og-jrpremios.jpg</image:loc></image:image>
+  </url>
+</urlset>

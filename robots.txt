@@ -1,0 +1,7 @@
+# Fábrica de Premios y Medallas JR
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://jrpremios.com.ar/sitemap.xml
