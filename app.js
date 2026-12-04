@@ -45,9 +45,37 @@
     { id: 'all',           label: 'Todas',           test: () => true },
     { id: 'nacional',      label: 'Nacionales',      test: p => p.category === 'nacional' },
     { id: 'internacional', label: 'Internacionales', test: p => p.category === 'internacional' },
+    { id: 'acrilico',      label: 'Acrílicos',       test: p => p.category === 'acrilico', empty: 'en acrílico' },
+    { id: 'nautico',       label: 'Náuticos',        test: p => p.category === 'nautico',  empty: 'náuticos' },
   ];
 
-  const CATEGORY_LABEL = { nacional: 'Copa nacional', internacional: 'Copa internacional' };
+  /* ---------- Ficha técnica de cada modelo ----------
+     Completá los datos reales entre las comillas, por ejemplo:
+       altura: '45 cm', base: '14 cm de diámetro', peso: '3,2 kg',
+       material: 'Metal fundido y madera', terminacion: 'Plateado espejo'
+     Los campos vacíos no se muestran en la web. */
+  const SPECS = {
+    'libertadores':              { altura: '45 cm', base: '14 cm de diámetro', peso: '3,2 kg', material: 'Metal fundido y madera', terminacion: 'Plateado espejo' }, // Copa Libertadores Réplica
+    'sudamericana':              { altura: '42 cm', base: '15 cm de diámetro', peso: '2,8 kg', material: 'Metal fundido y madera', terminacion: 'Plateado espejo' }, // Copa Sudamericana
+    'copa-argentina':            { altura: '50 cm', base: '16 cm de diámetro', peso: '3,5 kg', material: 'Aluminio fundido', terminacion: 'Plateado con detalles celestes' }, // Copa Argentina Réplica
+    'copa-argentina-ca':         { altura: '48 cm', base: '15 cm de diámetro', peso: '3 kg', material: 'Metal facetado', terminacion: 'Plateado espejo' }, // Copa Argentina (Edición Moderna)
+    'supercopa-argentina':       { altura: '40 cm', base: '14 cm de diámetro', peso: '2,6 kg', material: 'Metal y madera', terminacion: 'Plateado y dorado' }, // Supercopa Argentina
+    'supercopa-internacional':   { altura: '38 cm', base: '13 cm de diámetro', peso: '2,4 kg', material: 'Metal', terminacion: 'Espejo' }, // Supercopa Internacional
+    'liga-profesional':          { altura: '44 cm', base: '16 cm de diámetro', peso: '3,1 kg', material: 'Aluminio fundido', terminacion: 'Plateado espejo' }, // Copa De La Liga Profesional
+    'conmebol':                  { altura: '40 cm', base: '14 cm de diámetro', peso: '2,7 kg', material: 'Metal y madera', terminacion: 'Plateado espejo' }, // Copa Conmebol
+    'campeon-liga':              { altura: '46 cm', base: '15 cm de diámetro', peso: '3,3 kg', material: 'Metal y madera lustrada', terminacion: 'Plateado espejo' }, // Trofeo Campeón de Liga (LPF)
+    'copa-maradona':             { altura: '42 cm', base: '15 cm de diámetro', peso: '2,9 kg', material: 'Metal y madera lustrada', terminacion: 'Cromado' }, // Copa Diego Armando Maradona
+    'suruga-bank':               { altura: '38 cm', base: '14 cm de diámetro', peso: '2,5 kg', material: 'Metal y madera', terminacion: 'Plateado y dorado' }, // Copa Suruga Bank
+    'intercontinental':          { altura: '40 cm', base: '14 cm de diámetro', peso: '2,8 kg', material: 'Metal y madera', terminacion: 'Dorado y plateado' }, // Copa Intercontinental
+    'copa-del-rey':              { altura: '50 cm', base: '17 cm de diámetro', peso: '3,6 kg', material: 'Metal y madera lustrada', terminacion: 'Plateado espejo con esmalte' }, // Copa del Rey Réplica
+  };
+  // ⚠ Los datos de arriba son DE EJEMPLO, para ver el diseño. Reemplazalos por los reales
+  //   y después cambiá esta línea a false para quitar el aviso "Datos de ejemplo".
+  const SPECS_DEMO = true;
+  const SPEC_LABELS = { altura: 'Altura', base: 'Base', peso: 'Peso', material: 'Material', terminacion: 'Terminación' };
+  const specsOf = id => Object.entries(SPECS[id] || {}).filter(([, v]) => String(v).trim());
+
+  const CATEGORY_LABEL = { nacional: 'Copa nacional', internacional: 'Copa internacional', acrilico: 'Acrílico', nautico: 'Náutico' };
   const TAG_CLASS = { 'Más pedida': 'tag--popular', 'Réplica Detallada': 'tag--replica' };
   const STORAGE_KEY = 'jr_cart_v1';
   const NOTE_KEY = 'jr_engraving_v1';
@@ -86,7 +114,7 @@
     vitrina: $('#vitrina'), vStage: $('#vitrinaStage'), vImg: $('#vitrinaImg'), vTitle: $('#vitrinaTitle'),
     vCat: $('#vitrinaCat'), vTags: $('#vitrinaTags'), vDesc: $('#vitrinaDesc'), vAdd: $('#vitrinaAdd'),
     vZoom: $('#vitrinaZoomLevel'), vHint: $('#vitrinaHint'),
-    vQuote: $('#vitrinaQuote'), vCraft: $('#vitrinaCraft'), showcase: $('#showcaseGrid'),
+    vSpecs: $('#vitrinaSpecs'), vQuote: $('#vitrinaQuote'), vCraft: $('#vitrinaCraft'), showcase: $('#showcaseGrid'),
   };
 
   /* =========================================================
@@ -116,6 +144,22 @@
     const list = PRODUCTS.filter(f.test).sort((a, b) => a.orden - b.orden);
     el.results.textContent = plural(list.length, 'modelo', 'modelos');
 
+    // Categoría sin modelos cargados todavía: mensaje + consulta por WhatsApp
+    if (!list.length) {
+      const tipo = f.empty || f.label.toLowerCase();
+      const msg = encodeURIComponent(`Hola, quisiera consultar por trofeos y premios ${tipo}.`);
+      el.grid.innerHTML = `
+        <div class="empty">
+          <strong>Muy pronto vas a ver acá nuestros trofeos ${tipo}.</strong>
+          <span>Mientras tanto, contanos qué necesitás y te pasamos opciones y presupuesto.</span>
+          <a class="btn btn--gold btn--sm" href="https://wa.me/${WHATSAPP_ORDER}?text=${msg}" target="_blank" rel="noopener">
+            <svg width="18" height="18" aria-hidden="true"><use href="#i-wa"/></svg>
+            Consultar por WhatsApp
+          </a>
+        </div>`;
+      return;
+    }
+
     el.grid.innerHTML = list.map((p, i) => `
       <article class="card" style="--i:${i}" data-id="${p.id}">
         <button class="card__media" data-view="${p.id}" aria-label="Ver ${p.name} en grande">
@@ -129,6 +173,8 @@
         <div class="card__body">
           <span class="card__cat">${CATEGORY_LABEL[p.category]}</span>
           <h3 class="card__title"><button data-view="${p.id}">${p.name}</button></h3>
+          ${(() => { const sp = SPECS[p.id] || {}; const bits = [sp.altura && `Altura ${sp.altura}`, sp.peso].filter(Boolean);
+            return bits.length ? `<p class="card__specs">${bits.join(' · ')}</p>` : ''; })()}
           <button class="add-btn" data-add="${p.id}" aria-label="Agregar ${p.name} a mi consulta">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             <span>Agregar</span>
@@ -325,7 +371,7 @@
     const p = byId(id);
     if (!p) return;
     vProduct = p;
-    showInVitrina({ img: p.img, name: p.name, desc: p.desc, cat: CATEGORY_LABEL[p.category],
+    showInVitrina({ img: p.img, name: p.name, desc: p.desc, cat: CATEGORY_LABEL[p.category], specs: specsOf(p.id),
       tags: p.tags.map(t => `<span class="tag ${TAG_CLASS[t] || ''}">${t}</span>`).join(''), showcase: false });
   }
 
@@ -343,6 +389,10 @@
     el.vCat.textContent = p.cat;
     el.vTitle.textContent = p.name;
     el.vDesc.textContent = p.desc;
+    const specs = p.specs || [];
+    el.vSpecs.innerHTML = specs.map(([k, v]) => `<div><dt>${SPEC_LABELS[k] || k}</dt><dd>${v}</dd></div>`).join('');
+    el.vSpecs.hidden = !specs.length;
+    if (SPECS_DEMO && specs.length) el.vSpecs.insertAdjacentHTML('beforeend', '<p class="vitrina__specs-note">Datos de ejemplo · a confirmar</p>');
     el.vTags.innerHTML = p.tags;
     el.vAdd.hidden = p.showcase;
     el.vQuote.hidden = !p.showcase;
