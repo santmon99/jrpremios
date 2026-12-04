@@ -1,0 +1,562 @@
+/* =========================================================
+   Fábrica de Premios y Medallas JR — Catálogo + Lista de presupuesto
+   JavaScript puro, sin dependencias.
+   ========================================================= */
+(() => {
+  'use strict';
+
+  /* ---------- Catálogo ----------
+     category: 'nacional' | 'internacional'
+     tags: 'Más pedida' | 'Réplica Detallada'
+     img: foto grande (vitrina) · thumb: foto liviana (tarjetas)
+     Si una foto no existe, se muestra el trofeo dorado de reemplazo.
+     orden: posición en el catálogo (1 = primera). El catálogo SIEMPRE se ordena por este número,
+     así que para cambiar el orden alcanza con cambiar estos valores. */
+  const PRODUCTS = [
+    { id: 'libertadores', orden: 1, name: 'Copa Libertadores Réplica', category: 'internacional', img: 'img/libertadores.jpg', thumb: 'img/thumbs/libertadores.jpg', tags: ['Más pedida'],
+      desc: 'Réplica de la Libertadores con la figura del jugador sobre la esfera, acabado espejado y base con placas de campeones.' },
+    { id: 'sudamericana', orden: 2, name: 'Copa Sudamericana', category: 'internacional', img: 'img/sudamericana.jpg', thumb: 'img/thumbs/sudamericana.jpg', tags: ['Más pedida'],
+      desc: 'Réplica de la Sudamericana con esfera espejada, anillo con la inscripción del torneo y base con placas.' },
+    { id: 'copa-argentina', orden: 3, name: 'Copa Argentina Réplica', category: 'nacional', img: 'img/argentina.jpg', thumb: 'img/thumbs/argentina.jpg', tags: ['Réplica Detallada'],
+      desc: 'Réplica de la Copa Argentina con su silueta curva característica, detalles en celeste y base con placas.' },
+    { id: 'copa-argentina-ca', orden: 3.5, name: 'Copa Argentina (Edición Moderna)', category: 'nacional', img: 'img/copa-argentina-ca.jpg', thumb: 'img/thumbs/copa-argentina-ca.jpg', tags: [],
+      desc: 'Réplica artesanal con cuerpo facetado metálico pulido, esfera central y base con emblema y grabación a medida.' },
+    { id: 'supercopa-argentina', orden: 4, name: 'Supercopa Argentina', category: 'nacional', img: 'img/supercopa.jpg', thumb: 'img/thumbs/supercopa.jpg', tags: [],
+      desc: 'Réplica de la Supercopa Argentina con la esfera envuelta en pétalos de metal y base con placa identificatoria.' },
+    { id: 'supercopa-internacional', orden: 5, name: 'Supercopa Internacional', category: 'nacional', img: 'img/supercopa-internacional.jpg', thumb: 'img/thumbs/supercopa-internacional.jpg', tags: [],
+      desc: 'Réplica artesanal en terminación espejo con base cilíndrica metálica y placa frontal personalizable.' },
+    { id: 'liga-profesional', orden: 6, name: 'Copa De La Liga Profesional', category: 'nacional', img: 'img/liga.jpg', thumb: 'img/thumbs/liga.jpg', tags: ['Más pedida'],
+      desc: 'Réplica de la copa de la Liga Profesional con acabado espejado, esfera en la cima y base cilíndrica con el emblema del torneo.' },
+    { id: 'conmebol', orden: 7, name: 'Copa Conmebol', category: 'internacional', img: 'img/conmebol.jpg', thumb: 'img/thumbs/conmebol.jpg', tags: [],
+      desc: 'Réplica de la Copa Conmebol con esfera sobre un haz de columnas espejadas y base con placas.' },
+    { id: 'campeon-liga', orden: 8, name: 'Trofeo Campeón de Liga (LPF)', category: 'nacional', img: 'img/campeon-liga.jpg', thumb: 'img/thumbs/campeon-liga.jpg', tags: [],
+      desc: 'Réplica artesanal con esfera metálica pulida, brazos curvos y base de madera lustrada con placa personalizada.' },
+    { id: 'copa-maradona', orden: 9, name: 'Copa Diego Armando Maradona', category: 'nacional', img: 'img/copa-maradona.jpg', thumb: 'img/thumbs/copa-maradona.jpg', tags: [],
+      desc: 'Réplica artesanal con esfera metálica pulida con diseño de pelota, brazos curvos cromados y base escalonada de madera lustrada con placa personalizada.' },
+    { id: 'suruga-bank', orden: 10, name: 'Copa Suruga Bank', category: 'internacional', img: 'img/suruga-bank.jpg', thumb: 'img/thumbs/suruga-bank.jpg', tags: ['Réplica Detallada'],
+      desc: 'Réplica artesanal con esfera metálica pulida, varillas verticales cromadas y base circular escalonada de madera lustrada con placa personalizada.' },
+    { id: 'intercontinental', orden: 11, name: 'Copa Intercontinental', category: 'internacional', img: 'img/intercontinental.jpg', thumb: 'img/thumbs/intercontinental.jpg', tags: [],
+      desc: 'Réplica de la Copa Intercontinental con esfera dorada, columnas espejadas y base con escudos.' },
+    { id: 'copa-del-rey', orden: 12, name: 'Copa del Rey Réplica', category: 'internacional', img: 'img/copa-del-rey.jpg', thumb: 'img/thumbs/copa-del-rey.jpg', tags: [],
+      desc: 'Réplica artesanal plateada de terminación espejo con escudo esmaltado y base de madera lustrada con placas históricas personalizables.' },
+  ];
+
+  const FILTERS = [
+    { id: 'all',           label: 'Todas',           test: () => true },
+    { id: 'nacional',      label: 'Nacionales',      test: p => p.category === 'nacional' },
+    { id: 'internacional', label: 'Internacionales', test: p => p.category === 'internacional' },
+    { id: 'acrilico',      label: 'Acrílicos',       test: p => p.category === 'acrilico', empty: 'en acrílico' },
+    { id: 'nautico',       label: 'Náuticos',        test: p => p.category === 'nautico',  empty: 'náuticos' },
+  ];
+
+  /* ---------- Ficha técnica de cada modelo ----------
+     Completá los datos reales entre las comillas, por ejemplo:
+       altura: '45 cm', base: '14 cm de diámetro', peso: '3,2 kg',
+       material: 'Metal fundido y madera', terminacion: 'Plateado espejo'
+     Los campos vacíos no se muestran en la web. */
+  const SPECS = {
+    'libertadores':              { altura: '45 cm', base: '14 cm de diámetro', peso: '3,2 kg', material: 'Metal fundido y madera', terminacion: 'Plateado espejo' }, // Copa Libertadores Réplica
+    'sudamericana':              { altura: '42 cm', base: '15 cm de diámetro', peso: '2,8 kg', material: 'Metal fundido y madera', terminacion: 'Plateado espejo' }, // Copa Sudamericana
+    'copa-argentina':            { altura: '50 cm', base: '16 cm de diámetro', peso: '3,5 kg', material: 'Aluminio fundido', terminacion: 'Plateado con detalles celestes' }, // Copa Argentina Réplica
+    'copa-argentina-ca':         { altura: '48 cm', base: '15 cm de diámetro', peso: '3 kg', material: 'Metal facetado', terminacion: 'Plateado espejo' }, // Copa Argentina (Edición Moderna)
+    'supercopa-argentina':       { altura: '40 cm', base: '14 cm de diámetro', peso: '2,6 kg', material: 'Metal y madera', terminacion: 'Plateado y dorado' }, // Supercopa Argentina
+    'supercopa-internacional':   { altura: '38 cm', base: '13 cm de diámetro', peso: '2,4 kg', material: 'Metal', terminacion: 'Espejo' }, // Supercopa Internacional
+    'liga-profesional':          { altura: '44 cm', base: '16 cm de diámetro', peso: '3,1 kg', material: 'Aluminio fundido', terminacion: 'Plateado espejo' }, // Copa De La Liga Profesional
+    'conmebol':                  { altura: '40 cm', base: '14 cm de diámetro', peso: '2,7 kg', material: 'Metal y madera', terminacion: 'Plateado espejo' }, // Copa Conmebol
+    'campeon-liga':              { altura: '46 cm', base: '15 cm de diámetro', peso: '3,3 kg', material: 'Metal y madera lustrada', terminacion: 'Plateado espejo' }, // Trofeo Campeón de Liga (LPF)
+    'copa-maradona':             { altura: '42 cm', base: '15 cm de diámetro', peso: '2,9 kg', material: 'Metal y madera lustrada', terminacion: 'Cromado' }, // Copa Diego Armando Maradona
+    'suruga-bank':               { altura: '38 cm', base: '14 cm de diámetro', peso: '2,5 kg', material: 'Metal y madera', terminacion: 'Plateado y dorado' }, // Copa Suruga Bank
+    'intercontinental':          { altura: '40 cm', base: '14 cm de diámetro', peso: '2,8 kg', material: 'Metal y madera', terminacion: 'Dorado y plateado' }, // Copa Intercontinental
+    'copa-del-rey':              { altura: '50 cm', base: '17 cm de diámetro', peso: '3,6 kg', material: 'Metal y madera lustrada', terminacion: 'Plateado espejo con esmalte' }, // Copa del Rey Réplica
+  };
+  // ⚠ Los datos de arriba son DE EJEMPLO, para ver el diseño. Reemplazalos por los reales
+  //   y después cambiá esta línea a false para quitar el aviso "Datos de ejemplo".
+  const SPECS_DEMO = true;
+  const SPEC_LABELS = { altura: 'Altura', base: 'Base', peso: 'Peso', material: 'Material', terminacion: 'Terminación' };
+  const specsOf = id => Object.entries(SPECS[id] || {}).filter(([, v]) => String(v).trim());
+
+  const CATEGORY_LABEL = { nacional: 'Copa nacional', internacional: 'Copa internacional', acrilico: 'Acrílico', nautico: 'Náutico' };
+  const TAG_CLASS = { 'Más pedida': 'tag--popular', 'Réplica Detallada': 'tag--replica' };
+  const STORAGE_KEY = 'jr_cart_v1';
+  const NOTE_KEY = 'jr_engraving_v1';
+  const WHATSAPP_ORDER = '5493417041533'; // Número que recibe las consultas de presupuesto
+
+  /* ---------- Utilidades ---------- */
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const byId = id => PRODUCTS.find(p => p.id === id);
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  const media = (p, src = p.thumb) => `
+    <div class="placeholder" aria-hidden="true"><svg viewBox="0 0 120 160"><use href="#trophy"/></svg></div>
+    <img src="${src}" alt="${p.name}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.remove()">`;
+
+  /* ---------- Estado ---------- */
+  const state = { filter: 'all', cart: loadCart() };
+
+  function loadCart() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return Object.fromEntries(Object.entries(raw).filter(([id, q]) => byId(id) && q > 0));
+    } catch { return {}; }
+  }
+  function saveCart() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart)); } catch { /* sin storage: vive en memoria */ }
+  }
+
+  /* ---------- Elementos ---------- */
+  const el = {
+    grid: $('#productGrid'), filters: $('#filters'), results: $('#resultsCount'),
+    count: $('#cartCount'), openBtn: $('#cartOpen'), closeBtn: $('#cartClose'),
+    drawer: $('#cartDrawer'), overlay: $('#overlay'), items: $('#cartItems'), foot: $('#cartFoot'),
+    drawerCount: $('#drawerCount'), summary: $('#quoteSummary'), checkout: $('#checkoutBtn'), note: $('#engravingText'),
+    bar: $('#cartBar'), barCount: $('#cartBarCount'), barBtn: $('#cartBarBtn'),
+    toast: $('#toast'), header: $('#header'), menuBtn: $('#menuToggle'), mobileNav: $('#mobileNav'),
+    vitrina: $('#vitrina'), vStage: $('#vitrinaStage'), vImg: $('#vitrinaImg'), vTitle: $('#vitrinaTitle'),
+    vCat: $('#vitrinaCat'), vTags: $('#vitrinaTags'), vDesc: $('#vitrinaDesc'), vAdd: $('#vitrinaAdd'),
+    vZoom: $('#vitrinaZoomLevel'), vHint: $('#vitrinaHint'),
+    vSpecs: $('#vitrinaSpecs'), vQuote: $('#vitrinaQuote'), vCraft: $('#vitrinaCraft'), showcase: $('#showcaseGrid'),
+  };
+
+  /* =========================================================
+     FILTROS
+     ========================================================= */
+  function renderFilters() {
+    el.filters.innerHTML = FILTERS.map(f => {
+      const n = PRODUCTS.filter(f.test).length;
+      return `<button class="chip" data-filter="${f.id}" aria-pressed="${f.id === state.filter}">${f.label} <small>${n}</small></button>`;
+    }).join('');
+  }
+
+  el.filters.addEventListener('click', e => {
+    const btn = e.target.closest('[data-filter]');
+    if (!btn || btn.dataset.filter === state.filter) return;
+    state.filter = btn.dataset.filter;
+    el.filters.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === btn));
+    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    renderProducts();
+  });
+
+  /* =========================================================
+     PRODUCTOS
+     ========================================================= */
+  function renderProducts() {
+    const f = FILTERS.find(x => x.id === state.filter);
+    const list = PRODUCTS.filter(f.test).sort((a, b) => a.orden - b.orden);
+    el.results.textContent = plural(list.length, 'modelo', 'modelos');
+
+    // Categoría sin modelos cargados todavía: mensaje + consulta por WhatsApp
+    if (!list.length) {
+      const tipo = f.empty || f.label.toLowerCase();
+      const msg = encodeURIComponent(`Hola, quisiera consultar por trofeos y premios ${tipo}.`);
+      el.grid.innerHTML = `
+        <div class="empty">
+          <strong>Muy pronto vas a ver acá nuestros trofeos ${tipo}.</strong>
+          <span>Mientras tanto, contanos qué necesitás y te pasamos opciones y presupuesto.</span>
+          <a class="btn btn--gold btn--sm" href="https://wa.me/${WHATSAPP_ORDER}?text=${msg}" target="_blank" rel="noopener">
+            <svg width="18" height="18" aria-hidden="true"><use href="#i-wa"/></svg>
+            Consultar por WhatsApp
+          </a>
+        </div>`;
+      return;
+    }
+
+    el.grid.innerHTML = list.map((p, i) => `
+      <article class="card" style="--i:${i}" data-id="${p.id}">
+        <button class="card__media" data-view="${p.id}" aria-label="Ver ${p.name} en grande">
+          ${media(p)}
+          ${p.tags.length ? `<div class="tags">${p.tags.map(t => `<span class="tag ${TAG_CLASS[t] || ''}">${t}</span>`).join('')}</div>` : ''}
+          <span class="card__zoom" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg>
+            Ver de cerca
+          </span>
+        </button>
+        <div class="card__body">
+          <span class="card__cat">${CATEGORY_LABEL[p.category]}</span>
+          <h3 class="card__title"><button data-view="${p.id}">${p.name}</button></h3>
+          ${(() => { const sp = SPECS[p.id] || {}; const bits = [sp.altura && `Altura ${sp.altura}`, sp.peso].filter(Boolean);
+            return bits.length ? `<p class="card__specs">${bits.join(' · ')}</p>` : ''; })()}
+          <button class="add-btn" data-add="${p.id}" aria-label="Agregar ${p.name} a mi consulta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Agregar</span>
+          </button>
+        </div>
+      </article>`).join('');
+  }
+
+  el.grid.addEventListener('click', e => {
+    const view = e.target.closest('[data-view]');
+    if (view) { openVitrina(view.dataset.view); return; }
+    const btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    addToCart(btn.dataset.add);
+    flashAdded(btn, 'Agregada ✓', 'Agregar');
+  });
+
+  function flashAdded(btn, on, off) {
+    const label = btn.querySelector('span');
+    btn.classList.add('is-added');
+    label.textContent = on;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.classList.remove('is-added'); label.textContent = off; }, 1500);
+  }
+
+  /* =========================================================
+     LISTA DE PRESUPUESTO
+     ========================================================= */
+  function addToCart(id, qty = 1) {
+    state.cart[id] = Math.min((state.cart[id] || 0) + qty, 99);
+    commit();
+    bumpBadge();
+    showToast(`<span>${byId(id).name} sumada a tu consulta</span><button type="button" data-toast-open>Ver consulta</button>`);
+  }
+  function setQty(id, qty) {
+    if (qty <= 0) delete state.cart[id];
+    else state.cart[id] = Math.min(qty, 99);
+    commit();
+  }
+  const totalUnits = () => Object.values(state.cart).reduce((a, b) => a + b, 0);
+  function commit() { saveCart(); renderCart(); }
+
+  function renderCart() {
+    const units = totalUnits();
+    const entries = Object.entries(state.cart);
+    const unitsTxt = plural(units, 'copa', 'copas');
+
+    el.count.textContent = units;
+    el.count.classList.toggle('has-items', units > 0);
+    el.openBtn.setAttribute('aria-label', `Abrir mi consulta (${unitsTxt})`);
+
+    el.barCount.textContent = `${unitsTxt} · ${plural(entries.length, 'modelo', 'modelos')}`;
+    toggleCartBar();
+
+    el.drawerCount.textContent = units ? `(${units})` : '';
+    el.summary.textContent = `${unitsTxt} en ${plural(entries.length, 'modelo', 'modelos')}`;
+    el.foot.hidden = !entries.length;
+
+    if (!entries.length) {
+      el.items.innerHTML = `
+        <div class="drawer__empty">
+          <svg viewBox="0 0 120 160"><use href="#trophy"/></svg>
+          <strong>Tu consulta está vacía</strong>
+          <span>Sumá las copas que te interesan y te pasamos el presupuesto por WhatsApp.</span>
+          <button class="btn btn--ghost btn--sm" data-close-go>Ver catálogo</button>
+        </div>`;
+      return;
+    }
+
+    el.items.innerHTML = entries.map(([id, q]) => {
+      const p = byId(id);
+      return `
+      <div class="line">
+        <button class="line__thumb" data-view="${id}" aria-label="Ver ${p.name} en grande">${media(p)}</button>
+        <div>
+          <div class="line__top">
+            <div>
+              <p class="line__name">${p.name}</p>
+              <p class="line__unit">${CATEGORY_LABEL[p.category]}</p>
+            </div>
+            <button class="line__remove" data-remove="${id}" aria-label="Quitar ${p.name}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+            </button>
+          </div>
+          <div class="line__bottom">
+            <div class="qty" role="group" aria-label="Cantidad de ${p.name}">
+              <button data-dec="${id}" aria-label="Restar uno"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+              <span>${q}</span>
+              <button data-inc="${id}" aria-label="Sumar uno" ${q >= 99 ? 'disabled' : ''}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+            <span class="line__qty">${plural(q, 'unidad', 'unidades')}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  el.items.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const { inc, dec, remove, view } = b.dataset;
+    if (view) { openVitrina(view); return; }
+    if (inc) setQty(inc, state.cart[inc] + 1);
+    else if (dec) setQty(dec, state.cart[dec] - 1);
+    else if (remove) setQty(remove, 0);
+    else if ('closeGo' in b.dataset) { closeCart(); location.hash = '#catalogo'; }
+    if (isOpen() && !el.drawer.contains(document.activeElement)) el.closeBtn.focus();
+  });
+
+  /* ---------- Texto de grabado (se guarda mientras navega) ---------- */
+  try { el.note.value = localStorage.getItem(NOTE_KEY) || ''; } catch { /* sin storage */ }
+  el.note.addEventListener('input', () => {
+    try { localStorage.setItem(NOTE_KEY, el.note.value); } catch { /* sin storage */ }
+  });
+
+  /* ---------- Solicitar presupuesto → WhatsApp ---------- */
+  function buildQuoteMessage() {
+    const lines = Object.entries(state.cart).map(([id, q]) => `• ${q} x ${byId(id).name}`);
+    const note = el.note.value.trim().replace(/\s+\n/g, '\n');
+    return [
+      '¡Hola Fábrica JR! 🏆 Quiero pedir un presupuesto por:',
+      '',
+      '*MODELOS*',
+      ...lines,
+      '',
+      note ? `*TEXTO PARA PLACA O GRABADO*\n${note}` : '*Grabado:* sin texto por ahora',
+      '',
+      `Total de unidades: ${totalUnits()}`,
+      '',
+      '¿Me pasan precio, disponibilidad y fecha de entrega? ¡Gracias!',
+    ].join('\n');
+  }
+
+  el.checkout.addEventListener('click', () => {
+    if (!totalUnits()) return;
+    const url = `https://wa.me/${WHATSAPP_ORDER}?text=${encodeURIComponent(buildQuoteMessage())}`;
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    else location.href = url; // si el navegador bloquea la pestaña nueva
+  });
+
+  /* ---------- Abrir / cerrar lista ---------- */
+  let lastFocus = null;
+  function lockScroll() { document.body.classList.add('no-scroll'); }
+  function unlockScroll() { if (!isOpen() && !isVitrinaOpen()) document.body.classList.remove('no-scroll'); }
+
+  function openCart() {
+    if (isVitrinaOpen()) closeVitrina(false);
+    lastFocus = document.activeElement;
+    el.drawer.classList.add('is-open');
+    el.overlay.classList.add('is-open');
+    el.drawer.setAttribute('aria-hidden', 'false');
+    el.openBtn.setAttribute('aria-expanded', 'true');
+    lockScroll();
+    toggleCartBar();
+    hideToast();
+    setTimeout(() => el.closeBtn.focus(), 60);
+  }
+  function closeCart() {
+    el.drawer.classList.remove('is-open');
+    el.overlay.classList.remove('is-open');
+    el.drawer.setAttribute('aria-hidden', 'true');
+    el.openBtn.setAttribute('aria-expanded', 'false');
+    unlockScroll();
+    toggleCartBar();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  const isOpen = () => el.drawer.classList.contains('is-open');
+
+  el.openBtn.addEventListener('click', openCart);
+  el.barBtn.addEventListener('click', openCart);
+  el.closeBtn.addEventListener('click', closeCart);
+  el.overlay.addEventListener('click', closeCart);
+
+  function toggleCartBar() {
+    const show = totalUnits() > 0 && !isOpen() && !isVitrinaOpen();
+    el.bar.classList.toggle('is-visible', show);
+    el.bar.setAttribute('aria-hidden', String(!show));
+    el.barBtn.tabIndex = show ? 0 : -1;
+    document.body.classList.toggle('has-cartbar', show);
+  }
+  function bumpBadge() {
+    el.count.classList.remove('bump'); void el.count.offsetWidth; el.count.classList.add('bump');
+  }
+
+  /* =========================================================
+     VITRINA (modal con zoom)
+     ========================================================= */
+  let vProduct = null, vOrigin = null, zoom = 1;
+  const ZOOM_STEPS = [1, 2, 3];
+  const isVitrinaOpen = () => el.vitrina.classList.contains('is-open');
+
+  function openVitrina(id) {
+    const p = byId(id);
+    if (!p) return;
+    vProduct = p;
+    showInVitrina({ img: p.img, name: p.name, desc: p.desc, cat: CATEGORY_LABEL[p.category], specs: specsOf(p.id),
+      tags: p.tags.map(t => `<span class="tag ${TAG_CLASS[t] || ''}">${t}</span>`).join(''), showcase: false });
+  }
+
+  // Piezas corporativas: solo se exhiben (sin carrito); el botón lleva a WhatsApp
+  function openShowcase(card) {
+    vProduct = null;
+    showInVitrina({ img: card.dataset.img, name: card.dataset.title, desc: card.dataset.desc,
+      cat: 'Diseño corporativo exclusivo', tags: '', showcase: true });
+  }
+
+  function showInVitrina(p) {
+    if (isOpen()) closeCart();
+    vOrigin = document.activeElement;
+
+    el.vCat.textContent = p.cat;
+    el.vTitle.textContent = p.name;
+    el.vDesc.textContent = p.desc;
+    const specs = p.specs || [];
+    el.vSpecs.innerHTML = specs.map(([k, v]) => `<div><dt>${SPEC_LABELS[k] || k}</dt><dd>${v}</dd></div>`).join('');
+    el.vSpecs.hidden = !specs.length;
+    if (SPECS_DEMO && specs.length) el.vSpecs.insertAdjacentHTML('beforeend', '<p class="vitrina__specs-note">Datos de ejemplo · a confirmar</p>');
+    el.vTags.innerHTML = p.tags;
+    el.vAdd.hidden = p.showcase;
+    el.vQuote.hidden = !p.showcase;
+    el.vCraft.textContent = p.showcase
+      ? 'Pieza única: la diseñamos a medida con la identidad de cada empresa y la fabricamos en nuestro taller de Rosario.'
+      : 'Terminación artesanal: cada pieza se pule y se arma a mano en nuestro taller de Rosario.';
+    el.vitrina.classList.toggle('is-showcase', p.showcase);
+
+    el.vStage.classList.remove('has-photo');
+    el.vImg.classList.remove('is-loaded');
+    el.vImg.alt = `${p.name} — foto ampliada`;
+    el.vImg.onload = () => { el.vImg.classList.add('is-loaded'); el.vStage.classList.add('has-photo'); };
+    el.vImg.onerror = () => el.vStage.classList.remove('has-photo');
+    el.vImg.src = p.img;
+    setZoom(1);
+
+    el.vitrina.classList.add('is-open');
+    el.vitrina.setAttribute('aria-hidden', 'false');
+    lockScroll();
+    toggleCartBar();
+    hideToast();
+    setTimeout(() => $('.vitrina__close').focus({ preventScroll: true }), 80);
+  }
+
+  function closeVitrina(restoreFocus = true) {
+    el.vitrina.classList.remove('is-open');
+    el.vitrina.setAttribute('aria-hidden', 'true');
+    unlockScroll();
+    toggleCartBar();
+    if (restoreFocus && vOrigin && vOrigin.focus) vOrigin.focus({ preventScroll: true });
+  }
+
+  el.vitrina.addEventListener('click', e => {
+    if (e.target.closest('[data-vitrina-close]')) closeVitrina();
+    const z = e.target.closest('[data-zoom]');
+    if (z) {
+      const i = ZOOM_STEPS.indexOf(zoom);
+      setZoom(ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, i + (z.dataset.zoom === 'in' ? 1 : -1)))]);
+    }
+  });
+
+  if (el.showcase) {
+    el.showcase.addEventListener('click', e => {
+      const card = e.target.closest('[data-showcase]');
+      if (card) openShowcase(card);
+    });
+  }
+
+  el.vAdd.addEventListener('click', () => {
+    if (!vProduct) return;
+    addToCart(vProduct.id);
+    flashAdded(el.vAdd, 'Sumada a tu consulta ✓', 'Agregar a mi consulta');
+  });
+
+  /* ---------- Zoom: tocar/clic para acercar, mover para recorrer ---------- */
+  function setZoom(z, x, y) {
+    zoom = z;
+    el.vStage.classList.toggle('is-zoomed', z > 1);
+    el.vImg.style.setProperty('--z', z);
+    if (z === 1) { el.vImg.style.setProperty('--px', '50%'); el.vImg.style.setProperty('--py', '50%'); }
+    else if (x !== undefined) panTo(x, y);
+    el.vZoom.textContent = `${z}x`;
+    el.vHint.textContent = z > 1 ? 'Mové el dedo o el mouse para recorrer la pieza' : 'Tocá la foto para ver los detalles';
+  }
+  function panTo(x, y) {
+    const r = el.vStage.getBoundingClientRect();
+    const px = Math.min(Math.max((x - r.left) / r.width, 0), 1) * 100;
+    const py = Math.min(Math.max((y - r.top) / r.height, 0), 1) * 100;
+    el.vImg.style.setProperty('--px', `${px}%`);
+    el.vImg.style.setProperty('--py', `${py}%`);
+  }
+
+  let drag = null;
+  el.vStage.addEventListener('pointerdown', e => {
+    if (e.target.closest('.vitrina__zoom') || !el.vStage.classList.contains('has-photo')) return;
+    drag = { x: e.clientX, y: e.clientY, moved: false };
+    if (zoom > 1) el.vStage.setPointerCapture(e.pointerId);
+  });
+  el.vStage.addEventListener('pointermove', e => {
+    if (zoom === 1) return;
+    if (e.pointerType === 'mouse' || drag) {
+      if (drag && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) drag.moved = true;
+      panTo(e.clientX, e.clientY);
+    }
+  });
+  el.vStage.addEventListener('pointerup', e => {
+    if (!drag) return;
+    const wasDrag = drag.moved;
+    drag = null;
+    if (wasDrag) return;
+    // Toque simple: alterna 1x ↔ 2x centrado en el punto tocado
+    setZoom(zoom > 1 ? 1 : 2, e.clientX, e.clientY);
+  });
+  el.vStage.addEventListener('pointercancel', () => { drag = null; });
+  el.vStage.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoom(zoom > 1 ? 1 : 2); }
+  });
+  el.vStage.addEventListener('wheel', e => {
+    if (!el.vStage.classList.contains('has-photo')) return;
+    e.preventDefault();
+    const i = ZOOM_STEPS.indexOf(zoom);
+    const next = ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, i + (e.deltaY < 0 ? 1 : -1)))];
+    if (next !== zoom) setZoom(next, e.clientX, e.clientY);
+  }, { passive: false });
+
+  /* ---------- Teclado: Escape + foco dentro de los paneles ---------- */
+  function trapFocus(container, e) {
+    const visible = [...container.querySelectorAll('button:not([disabled]), a[href], textarea, [tabindex="0"]')]
+      .filter(n => n.offsetParent !== null);
+    if (!visible.length) return;
+    const first = visible[0], last = visible[visible.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  document.addEventListener('keydown', e => {
+    if (isVitrinaOpen()) {
+      if (e.key === 'Escape') closeVitrina();
+      if (e.key === 'Tab') trapFocus(el.vitrina, e);
+      return;
+    }
+    if (!isOpen()) return;
+    if (e.key === 'Escape') closeCart();
+    if (e.key === 'Tab') trapFocus(el.drawer, e);
+  });
+
+  /* =========================================================
+     TOAST, HEADER, MENÚ, REVEAL
+     ========================================================= */
+  let toastTimer;
+  function showToast(html) {
+    el.toast.innerHTML = html;
+    el.toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 3200);
+  }
+  function hideToast() { el.toast.classList.remove('is-visible'); }
+  el.toast.addEventListener('click', e => { if (e.target.closest('[data-toast-open]')) openCart(); });
+
+  const onScroll = () => el.header.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  el.menuBtn.addEventListener('click', () => {
+    const open = el.mobileNav.classList.toggle('is-open');
+    el.menuBtn.setAttribute('aria-expanded', String(open));
+    el.menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+  el.mobileNav.addEventListener('click', e => {
+    if (e.target.closest('a')) { el.mobileNav.classList.remove('is-open'); el.menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(n => io.observe(n));
+  } else {
+    reveals.forEach(n => n.classList.add('is-in'));
+  }
+
+  /* ---------- Init ---------- */
+  const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
+  renderFilters();
+  renderProducts();
+  renderCart();
+})();

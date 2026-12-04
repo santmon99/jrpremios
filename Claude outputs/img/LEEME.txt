@@ -1,0 +1,36 @@
+FOTOS DE LA TIENDA — Fábrica de Premios y Medallas JR
+=====================================================
+
+La web usa estos archivos (ya optimizados para que carguen rápido):
+
+  logo-jr.png          Logo (también se usa en la página 404)
+  favicon.png          Ícono de la pestaña del navegador
+  og-jrpremios.jpg     Vista previa al compartir el link (WhatsApp, redes) 1200x630
+
+Productos — foto grande (vitrina con zoom) 1200x1600 + versión liviana en thumbs/ 600x800
+  liga.jpg             Copa De La Liga Profesional
+  libertadores.jpg     Copa Libertadores Réplica (también es la foto del inicio)
+  argentina.jpg        Copa Argentina Réplica
+  suruga-bank.jpg      Copa Suruga Bank
+  intercontinental.jpg Copa Intercontinental
+  supercopa.jpg        Supercopa Argentina
+  sudamericana.jpg     Copa Sudamericana
+  conmebol.jpg         Copa Conmebol
+  campeon-liga.jpg               Trofeo Campeón de Liga (LPF)
+  copa-argentina-ca.jpg          Copa Argentina (Edición Moderna)
+  supercopa-internacional.jpg    Supercopa Internacional
+  copa-maradona.jpg              Copa Diego Armando Maradona
+  copa-del-rey.jpg               Copa del Rey Réplica
+
+Trabajos corporativos (sección "Diseños Exclusivos y Corporativos")
+  corporativo-cocacola-1.png     Legacy Cup (Reginald Lee / Coca-Cola)
+  corporativo-cocacola-2.png     Quality Trophy – Coca-Cola South Latin
+  corporativo-cocacola-3.png     Premio Exclusivo Coca-Cola
+
+Otras
+  taller.jpg           Foto del taller (sección "Personalización")
+  hero-trofeo.jpg      Foto principal del inicio (5 copas)
+
+Para sumar una foto nueva: vertical 3:4 (por ejemplo 1200x1600), menos de 300 KB,
+guardala como img/NOMBRE.jpg y una copia de 600x800 como img/thumbs/NOMBRE.jpg.
+Mientras falte, la web muestra un trofeo dorado de reemplazo.
