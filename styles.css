@@ -1014,3 +1014,105 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 .review__author small { display: block; margin-top: .1rem; font-size: .74rem; letter-spacing: .04em; color: var(--muted); }
 .stars { display: flex; gap: 3px; color: var(--gold); letter-spacing: 0; }
 .stars svg { fill: currentColor; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .4)); }
+
+/* =========================================================
+   v9 — Logo más grande y con presencia en la barra superior
+   ========================================================= */
+:root { --header-h: 76px; }
+@media (min-width: 900px) { :root { --header-h: 88px; } }
+
+.header .brand { gap: .85rem; }
+.header .brand__logo {
+  width: 58px; height: 58px;
+  border: 1.5px solid rgba(212, 175, 55, .7);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, .08), 0 6px 22px -6px rgba(212, 175, 55, .45);
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.header .brand:hover .brand__logo { transform: scale(1.04); box-shadow: 0 0 0 5px rgba(212, 175, 55, .12), 0 8px 26px -6px rgba(212, 175, 55, .6); }
+.header .brand__mono { font-size: 1.25rem; }
+.header .brand__text strong { font-size: 1.15rem; letter-spacing: .07em; }
+.header .brand__text small { font-size: .64rem; }
+
+@media (min-width: 900px) {
+  .header .brand__logo { width: 68px; height: 68px; }
+  .header .brand__text strong { font-size: 1.3rem; }
+  .header .brand__text small { font-size: .68rem; }
+}
+.header .brand__text small { white-space: nowrap; }
+/* Celulares angostos: un poco más compacto para que entren el carrito y el menú */
+@media (max-width: 379px) {
+  .header .brand { gap: .65rem; }
+  .header .brand__logo { width: 52px; height: 52px; }
+  .header .brand__text strong { font-size: 1.05rem; }
+  .header .brand__text small { font-size: .58rem; letter-spacing: .16em; }
+}
+
+/* v10 — Nombre de marca más grande junto al logo */
+.header .brand__text strong { font-size: 1.32rem; line-height: 1.1; }
+.header .brand__text small { font-size: .7rem; letter-spacing: .2em; }
+@media (min-width: 900px) {
+  .header .brand__text strong { font-size: 1.55rem; }
+  .header .brand__text small { font-size: .78rem; letter-spacing: .22em; }
+}
+@media (max-width: 379px) {
+  .header .brand__text strong { font-size: 1.16rem; }
+  .header .brand__text small { font-size: .62rem; letter-spacing: .14em; }
+}
+
+/* =========================================================
+   v11 — Logo grande en el hero; la barra superior queda solo con el nombre
+   ========================================================= */
+:root { --header-h: 68px; }
+@media (min-width: 900px) { :root { --header-h: 76px; } }
+
+.hero__logo {
+  position: relative; display: grid; place-items: center;
+  width: 128px; height: 128px; margin-bottom: 1.2rem;
+  border-radius: 50%; padding: 3px;
+  background: var(--grad-gold);
+  box-shadow:
+    0 0 0 8px rgba(212, 175, 55, .07),
+    0 0 60px -6px rgba(212, 175, 55, .55),
+    0 24px 50px -18px rgba(0, 0, 0, .9);
+  animation: logoIn 1s var(--ease) both, logoGlow 5s 1s ease-in-out infinite;
+}
+.hero__logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.hero__logo::after { /* brillo que cruza el logo cada tanto */
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 244, 210, .38) 50%, transparent 62%);
+  background-size: 250% 100%; background-position: 120% 0;
+  animation: logoSheen 6s 1.4s ease-in-out infinite;
+}
+@media (min-width: 560px) { .hero__logo { width: 150px; height: 150px; } }
+@media (min-width: 900px) { .hero__logo { width: 184px; height: 184px; margin-bottom: 1.5rem; } }
+
+@keyframes logoIn { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes logoGlow {
+  0%, 100% { box-shadow: 0 0 0 8px rgba(212, 175, 55, .07), 0 0 60px -6px rgba(212, 175, 55, .55), 0 24px 50px -18px rgba(0, 0, 0, .9); }
+  50%      { box-shadow: 0 0 0 10px rgba(212, 175, 55, .1), 0 0 80px -4px rgba(212, 175, 55, .7), 0 24px 50px -18px rgba(0, 0, 0, .9); }
+}
+@keyframes logoSheen { 0%, 60% { background-position: 120% 0; } 85%, 100% { background-position: -20% 0; } }
+
+/* v12 — Nombre de la marca al lado del logo en el hero */
+.hero__brand { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
+.hero__brand .hero__logo { flex: none; margin-bottom: 0; width: 104px; height: 104px; }
+.hero__brandtext { display: flex; flex-direction: column; gap: .45rem; animation: rise .9s .1s var(--ease) both; }
+.hero__brandtext strong {
+  font-family: var(--font-display); font-weight: 700; line-height: 1;
+  font-size: clamp(1.75rem, 7.5vw, 3.1rem); letter-spacing: .05em;
+  background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent;
+  white-space: nowrap;
+}
+.hero__brandtext span {
+  font-size: clamp(.66rem, 2.6vw, .9rem); font-weight: 700; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--silver); white-space: nowrap;
+  display: flex; align-items: center; gap: .6rem;
+}
+.hero__brandtext span::before { content: ""; width: 22px; height: 1px; background: var(--gold); flex: none; }
+@media (min-width: 560px) { .hero__brand { gap: 1.3rem; } .hero__brand .hero__logo { width: 132px; height: 132px; } }
+@media (min-width: 900px) { .hero__brand { gap: 1.6rem; margin-bottom: 1.8rem; } .hero__brand .hero__logo { width: 168px; height: 168px; } }
+@media (max-width: 359px) { .hero__brand .hero__logo { width: 88px; height: 88px; } .hero__brandtext span { letter-spacing: .2em; } }
+
+/* v13 — Barra superior sin nombre de marca: menú centrado y carrito a la derecha */
+.header__inner { justify-content: flex-end; }
+@media (min-width: 900px) { .header .nav { margin-inline: auto; padding-left: 88px; } }
