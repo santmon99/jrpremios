@@ -1167,3 +1167,160 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 .footer__phones { display: flex; flex-direction: column; gap: .15rem; }
 .footer__phones a { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; transition: color .25s; }
 .footer__phones a:hover { color: var(--gold-light); }
+
+/* v18 — Otras disciplinas con 8 rubros: grilla pareja (2 columnas en celular, 4 en computadora) */
+.discipline:last-child { grid-column: auto; }
+@media (min-width: 900px) {
+  .disciplines__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .discipline:last-child { grid-column: auto; }
+  .discipline { flex-direction: column; align-items: flex-start; gap: .55rem; padding: .9rem; }
+}
+
+/* =========================================================
+   v19 — Otras disciplinas: vista previa al pasar el mouse
+   ========================================================= */
+.discipline { position: relative; padding: 0; }
+.discipline__btn {
+  display: flex; align-items: center; gap: .7rem; width: 100%; height: 100%;
+  padding: .8rem .9rem; border-radius: 14px; text-align: left;
+  font: inherit; color: inherit; font-weight: 700; cursor: zoom-in;
+}
+.discipline__btn:focus-visible { outline-offset: -2px; }
+.discipline__preview {
+  position: absolute; z-index: 15; bottom: calc(100% + 12px); left: 50%;
+  width: 176px; padding: 6px; border-radius: 14px;
+  background: #0d0d0f; border: 1px solid var(--gold-line);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .95), 0 0 40px -12px rgba(212, 175, 55, .35);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translate(-50%, 8px) scale(.96); transform-origin: 50% 100%;
+  transition: opacity .3s ease, transform .3s ease, visibility .3s;
+}
+.discipline__preview img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: #f1efeb; }
+.discipline__cap { display: block; padding: .45rem .2rem .15rem; text-align: center; font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+@media (hover: hover) {
+  .discipline:hover .discipline__preview, .discipline__btn:focus-visible + .discipline__preview {
+    opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1);
+  }
+  .discipline:hover { border-color: var(--gold-line); }
+}
+/* Que la vista previa no se salga por los costados */
+@media (max-width: 899px) {
+  .discipline:nth-child(odd) .discipline__preview { left: 0; transform: translate(0, 8px) scale(.96); transform-origin: 20% 100%; }
+  .discipline:nth-child(even) .discipline__preview { left: auto; right: 0; transform: translate(0, 8px) scale(.96); transform-origin: 80% 100%; }
+  .discipline:hover .discipline__preview { transform: translate(0, 0) scale(1) !important; }
+}
+@media (min-width: 900px) {
+  .discipline__btn { flex-direction: column; align-items: flex-start; gap: .55rem; padding: .9rem; }
+  .discipline { padding: 0; }
+  .discipline:nth-child(4n+1) .discipline__preview { left: 0; transform: translate(0, 8px) scale(.96); transform-origin: 20% 100%; }
+  .discipline:nth-child(4n) .discipline__preview { left: auto; right: 0; transform: translate(0, 8px) scale(.96); transform-origin: 80% 100%; }
+  .discipline:nth-child(4n+1):hover .discipline__preview, .discipline:nth-child(4n):hover .discipline__preview { transform: translate(0, 0) scale(1); }
+}
+
+/* Vitrina con ilustración (fondo oscuro, como el dibujo) */
+.vitrina.is-illustration .vitrina__stage.has-photo { background: radial-gradient(ellipse at 50% 40%, #232327, #0b0b0c 80%); }
+
+/* v20 — Varias fotos por disciplina: vista previa alternada + miniaturas en la vitrina */
+.discipline__frames { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: #ecebe8; }
+.discipline__frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #ecebe8; border-radius: 0; aspect-ratio: auto; }
+.discipline__frames img + img { opacity: 0; }
+/* La alternancia corre siempre (la vista previa está oculta hasta pasar el mouse) */
+.discipline__frames .discipline__frame:nth-child(2) { animation: frameSwap 2.6s ease-in-out infinite; }
+@keyframes frameSwap { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+.vitrina__thumbs { position: absolute; top: 1.2rem; left: 1.2rem; z-index: 4; display: flex; flex-direction: column; gap: .45rem; }
+.vitrina__thumb {
+  width: 52px; height: 66px; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer;
+  background: #ecebe8; border: 2px solid rgba(10, 10, 11, .35); opacity: .75;
+  transition: opacity .25s, border-color .25s, transform .25s;
+}
+.vitrina__stage .vitrina__thumb img { position: static; inset: auto; width: 100%; height: 100%; object-fit: contain; display: block; opacity: 1; transform: none; transition: none; }
+.vitrina__thumb:hover { opacity: 1; }
+.vitrina__thumb.is-active { opacity: 1; border-color: var(--gold); transform: scale(1.04); }
+
+/* v21 — Sin bordes blancos: fondo difuminado de la misma foto detrás de cada imagen */
+.discipline__frame { position: absolute; inset: 0; overflow: hidden; display: block; }
+.discipline__frame + .discipline__frame { opacity: 0; }
+.discipline__frame::before {
+  content: ""; position: absolute; inset: -24px;
+  background: var(--bg) center / cover no-repeat; filter: blur(16px) saturate(1.05);
+}
+.discipline__frames .discipline__frame img { position: relative; z-index: 1; opacity: 1; background: transparent; }
+.discipline__frames img + img { opacity: 1; }
+
+.vitrina__stage.has-photo, .vitrina.is-showcase .vitrina__stage.has-photo, .vitrina.is-illustration .vitrina__stage.has-photo { background: #1a1a1c; }
+.vitrina__stage::before {
+  content: ""; position: absolute; inset: -40px; z-index: 0; pointer-events: none;
+  background: var(--stage-bg) center / cover no-repeat; filter: blur(36px) brightness(1.06);
+  opacity: 0; transition: opacity .4s ease;
+}
+.vitrina__stage.has-photo::before { opacity: 1; }
+.vitrina__stage img { inset: 0; width: 100%; height: 100%; }
+
+/* v22 — Vista previa horizontal para fotos apaisadas (ej. Golf) */
+.discipline__preview--wide { width: 260px; }
+.discipline__preview--wide .discipline__frames { aspect-ratio: 16 / 9; }
+.vitrina__stage.is-wide.has-photo { background: var(--stage-solid, #e9e7e3) !important; }
+.vitrina__stage.is-wide::before { opacity: 0 !important; }
+.vitrina__stage.is-wide img { inset: 0 3%; width: 94%; }
+
+/* v23 — Cada foto de la vista previa en su propia capa: la segunda tapa por completo a la primera */
+.discipline__frame { isolation: isolate; z-index: 0; }
+.discipline__frames .discipline__frame:nth-child(2) { z-index: 1; }
+
+/* v24 — 9 disciplinas: 3x3 en computadora; en celular la última ocupa la fila completa */
+@media (min-width: 900px) {
+  .disciplines__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .discipline:nth-child(4n+1) .discipline__preview, .discipline:nth-child(4n) .discipline__preview { left: 50%; right: auto; transform: translate(-50%, 8px) scale(.96); transform-origin: 50% 100%; }
+  .discipline:nth-child(4n+1):hover .discipline__preview, .discipline:nth-child(4n):hover .discipline__preview { transform: translate(-50%, 0) scale(1); }
+  .discipline:nth-child(3n+1) .discipline__preview { left: 0; transform: translate(0, 8px) scale(.96); transform-origin: 20% 100%; }
+  .discipline:nth-child(3n) .discipline__preview { left: auto; right: 0; transform: translate(0, 8px) scale(.96); transform-origin: 80% 100%; }
+  .discipline:nth-child(3n+1):hover .discipline__preview, .discipline:nth-child(3n):hover .discipline__preview { transform: translate(0, 0) scale(1); }
+}
+@media (max-width: 899px) {
+  .discipline:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* v25 — 10 disciplinas: 4 columnas en computadora; las dos últimas ocupan media fila cada una */
+@media (min-width: 900px) {
+  .disciplines__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .discipline:nth-last-child(-n+2):nth-child(odd), .discipline:nth-last-child(-n+2):nth-child(even) { grid-column: span 2; }
+  .discipline:nth-child(n) .discipline__preview { left: 50%; right: auto; transform: translate(-50%, 8px) scale(.96); transform-origin: 50% 100%; }
+  .discipline:nth-child(n):hover .discipline__preview { transform: translate(-50%, 0) scale(1); }
+  .discipline:nth-child(4n+1):not(:nth-last-child(-n+2)) .discipline__preview { left: 0; transform: translate(0, 8px) scale(.96); transform-origin: 20% 100%; }
+  .discipline:nth-child(4n):not(:nth-last-child(-n+2)) .discipline__preview { left: auto; right: 0; transform: translate(0, 8px) scale(.96); transform-origin: 80% 100%; }
+  .discipline:nth-child(4n+1):not(:nth-last-child(-n+2)):hover .discipline__preview,
+  .discipline:nth-child(4n):not(:nth-last-child(-n+2)):hover .discipline__preview { transform: translate(0, 0) scale(1); }
+  .discipline:nth-last-child(-n+2) .discipline__btn { flex-direction: row; align-items: center; gap: .8rem; }
+}
+
+/* v26 — 11 disciplinas: filas de 4 + última fila de 3 (grilla de 12 columnas) */
+@media (min-width: 900px) {
+  .disciplines__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .discipline, .discipline:nth-last-child(-n+2):nth-child(odd), .discipline:nth-last-child(-n+2):nth-child(even) { grid-column: span 3; }
+  .discipline:nth-last-child(-n+3) { grid-column: span 4 !important; }
+  .discipline:nth-last-child(-n+2) .discipline__btn { flex-direction: column; align-items: flex-start; gap: .55rem; }
+  .discipline:nth-last-child(-n+3) .discipline__btn { flex-direction: row; align-items: center; gap: .8rem; }
+  /* vista previa: centrada por defecto; pegada a la izquierda o derecha en los extremos de cada fila */
+  .discipline:nth-child(n) .discipline__preview { left: 50%; right: auto; transform: translate(-50%, 8px) scale(.96); transform-origin: 50% 100%; }
+  .discipline:nth-child(n):hover .discipline__preview { transform: translate(-50%, 0) scale(1); }
+  .discipline:is(:nth-child(1), :nth-child(5), :nth-child(9)) .discipline__preview { left: 0; transform: translate(0, 8px) scale(.96); }
+  .discipline:is(:nth-child(4), :nth-child(8), :nth-child(11)) .discipline__preview { left: auto; right: 0; transform: translate(0, 8px) scale(.96); }
+  .discipline:is(:nth-child(1), :nth-child(5), :nth-child(9), :nth-child(4), :nth-child(8), :nth-child(11)):hover .discipline__preview { transform: translate(0, 0) scale(1); }
+}
+
+/* v27 — Vista previa casi cuadrada (ej. Patín) */
+.discipline__preview--square { width: 230px; }
+.discipline__preview--square .discipline__frames { aspect-ratio: 950 / 870; }
+
+/* v28 — Plaquetas: vista previa más ancha (fotos muy apaisadas) */
+.discipline__preview--wide:has(img[src*="institucional"]) { width: 320px; }
+.discipline__preview--wide:has(img[src*="institucional"]) .discipline__frames { aspect-ratio: 2 / 1; }
+.discipline__preview--wide:has(img[src*="institucional"]) .discipline__frame { background: #7b8ba3; }
+.discipline__preview--wide:has(img[src*="institucional"]) .discipline__frame:not(.discipline__frame--photo)::before { display: none; }
+
+/* v29 — Vista previa con 3 fotos: se muestran de a una, en ciclo */
+.discipline__frames--3 .discipline__frame:nth-child(2) { animation: frameSwap3b 4.2s ease-in-out infinite; }
+.discipline__frames--3 .discipline__frame:nth-child(3) { z-index: 2; opacity: 0; animation: frameSwap3c 4.2s ease-in-out infinite; }
+@keyframes frameSwap3b { 0%, 28% { opacity: 0; } 34%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes frameSwap3c { 0%, 61% { opacity: 0; } 67%, 94% { opacity: 1; } 100% { opacity: 0; } }

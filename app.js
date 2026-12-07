@@ -114,7 +114,7 @@
     vitrina: $('#vitrina'), vStage: $('#vitrinaStage'), vImg: $('#vitrinaImg'), vTitle: $('#vitrinaTitle'),
     vCat: $('#vitrinaCat'), vTags: $('#vitrinaTags'), vDesc: $('#vitrinaDesc'), vAdd: $('#vitrinaAdd'),
     vZoom: $('#vitrinaZoomLevel'), vHint: $('#vitrinaHint'),
-    vSpecs: $('#vitrinaSpecs'), vQuote: $('#vitrinaQuote'), vCraft: $('#vitrinaCraft'), showcase: $('#showcaseGrid'),
+    vSpecs: $('#vitrinaSpecs'), vQuote: $('#vitrinaQuote'), vThumbs: $('#vitrinaThumbs'), vCraft: $('#vitrinaCraft'), showcase: $('#showcaseGrid'),
   };
 
   /* =========================================================
@@ -382,6 +382,18 @@
       cat: 'Diseño corporativo exclusivo', tags: '', showcase: true });
   }
 
+  // Otras disciplinas: ejemplo de trofeo + consulta por WhatsApp para ese rubro
+  function openDiscipline(btn) {
+    vProduct = null;
+    const d = btn.dataset;
+    const msg = encodeURIComponent(d.msg || `Hola, busco trofeos o medallas de ${d.name.toLowerCase()}.`);
+    showInVitrina({ img: d.img, images: d.imgs ? d.imgs.split('|') : null, name: d.title, desc: d.desc, cat: 'Otras disciplinas',
+      tags: d.demo ? '<span class="tag tag--replica">Ilustración de ejemplo</span>' : '', showcase: true,
+      quoteHref: `https://wa.me/${WHATSAPP_ORDER}?text=${msg}`, quoteLabel: d.quote || `Consultar por trofeos de ${d.name.toLowerCase()}`,
+      craft: 'Fabricamos trofeos, plaquetas y medallas a medida en aluminio fundido, bronce, acrílico y madera.',
+      illustration: !!d.demo });
+  }
+
   function showInVitrina(p) {
     if (isOpen()) closeCart();
     vOrigin = document.activeElement;
@@ -396,18 +408,22 @@
     el.vTags.innerHTML = p.tags;
     el.vAdd.hidden = p.showcase;
     el.vQuote.hidden = !p.showcase;
-    el.vCraft.textContent = p.showcase
+    el.vQuote.href = p.quoteHref || QUOTE_DEFAULT.href;
+    el.vQuote.querySelector('.vitrina__quote-label').textContent = p.quoteLabel || QUOTE_DEFAULT.label;
+    el.vitrina.classList.toggle('is-illustration', !!p.illustration);
+    el.vCraft.textContent = p.craft ? p.craft : p.showcase
       ? 'Pieza única: la diseñamos a medida con la identidad de cada empresa y la fabricamos en nuestro taller de Rosario.'
       : 'Terminación artesanal: cada pieza se pule y se arma a mano en nuestro taller de Rosario.';
     el.vitrina.classList.toggle('is-showcase', p.showcase);
 
-    el.vStage.classList.remove('has-photo');
-    el.vImg.classList.remove('is-loaded');
     el.vImg.alt = `${p.name} — foto ampliada`;
-    el.vImg.onload = () => { el.vImg.classList.add('is-loaded'); el.vStage.classList.add('has-photo'); };
-    el.vImg.onerror = () => el.vStage.classList.remove('has-photo');
-    el.vImg.src = p.img;
-    setZoom(1);
+    loadStageImage(p.img);
+
+    // Varias fotos: miniaturas para pasar de una a otra
+    const imgs = p.images && p.images.length > 1 ? p.images : null;
+    el.vThumbs.hidden = !imgs;
+    el.vThumbs.innerHTML = imgs ? imgs.map((src, i) =>
+      `<button type="button" class="vitrina__thumb${i === 0 ? ' is-active' : ''}" data-src="${src}" aria-label="Ver foto ${i + 1} de ${imgs.length}"><img src="${src}" alt=""></button>`).join('') : '';
 
     el.vitrina.classList.add('is-open');
     el.vitrina.setAttribute('aria-hidden', 'false');
@@ -415,6 +431,34 @@
     toggleCartBar();
     hideToast();
     setTimeout(() => $('.vitrina__close').focus({ preventScroll: true }), 80);
+  }
+
+  // Color promedio del borde superior de una foto (para rellenar sin cortes)
+  function edgeColor(img) {
+    try {
+      const c = document.createElement('canvas'); c.width = 40; c.height = 40;
+      const x = c.getContext('2d'); x.drawImage(img, 0, 0, 40, 40);
+      const d = x.getImageData(32, 0, 8, 4).data; // esquina superior derecha: la pared del fondo
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+      return `rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})`;
+    } catch { return '#e9e7e3'; }
+  }
+
+  function loadStageImage(src) {
+    el.vStage.classList.remove('has-photo');
+    el.vImg.classList.remove('is-loaded');
+    el.vImg.onload = () => {
+      el.vImg.classList.add('is-loaded'); el.vStage.classList.add('has-photo');
+      // Fotos apaisadas: en vez del fondo difuminado, un fondo liso del color de la pared de la foto
+      const wide = el.vImg.naturalWidth > el.vImg.naturalHeight * 1.15;
+      el.vStage.classList.toggle('is-wide', wide);
+      if (wide) el.vStage.style.setProperty('--stage-solid', edgeColor(el.vImg));
+    };
+    el.vImg.onerror = () => el.vStage.classList.remove('has-photo');
+    el.vImg.src = src;
+    el.vStage.style.setProperty('--stage-bg', `url("${src}")`);
+    setZoom(1);
   }
 
   function closeVitrina(restoreFocus = true) {
@@ -434,12 +478,28 @@
     }
   });
 
+  const QUOTE_DEFAULT = { href: el.vQuote.href, label: el.vQuote.querySelector('.vitrina__quote-label').textContent };
+  const disciplines = $('.disciplines__grid');
+  if (disciplines) {
+    disciplines.addEventListener('click', e => {
+      const btn = e.target.closest('[data-discipline]');
+      if (btn) openDiscipline(btn);
+    });
+  }
+
   if (el.showcase) {
     el.showcase.addEventListener('click', e => {
       const card = e.target.closest('[data-showcase]');
       if (card) openShowcase(card);
     });
   }
+
+  el.vThumbs.addEventListener('click', e => {
+    const t = e.target.closest('[data-src]');
+    if (!t || t.classList.contains('is-active')) return;
+    el.vThumbs.querySelectorAll('.vitrina__thumb').forEach(b => b.classList.toggle('is-active', b === t));
+    loadStageImage(t.dataset.src);
+  });
 
   el.vAdd.addEventListener('click', () => {
     if (!vProduct) return;
@@ -467,7 +527,7 @@
 
   let drag = null;
   el.vStage.addEventListener('pointerdown', e => {
-    if (e.target.closest('.vitrina__zoom') || !el.vStage.classList.contains('has-photo')) return;
+    if (e.target.closest('.vitrina__zoom, .vitrina__thumbs') || !el.vStage.classList.contains('has-photo')) return;
     drag = { x: e.clientX, y: e.clientY, moved: false };
     if (zoom > 1) el.vStage.setPointerCapture(e.pointerId);
   });
