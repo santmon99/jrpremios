@@ -39,14 +39,84 @@
       desc: 'Réplica de la Copa Intercontinental con esfera dorada, columnas espejadas y base con escudos.' },
     { id: 'copa-del-rey', orden: 12, name: 'Copa del Rey Réplica', category: 'internacional', img: 'img/copa-del-rey.jpg', thumb: 'img/thumbs/copa-del-rey.jpg', tags: [],
       desc: 'Réplica artesanal plateada de terminación espejo con escudo esmaltado y base de madera lustrada con placas históricas personalizables.' },
+    { id: 'trofeo-futbol-columnas', orden: 20, name: 'Trofeo de Fútbol con Columnas', category: 'futbol', img: 'img/disciplinas/futbol.jpg', thumb: 'img/disciplinas/futbol-mini.jpg', tags: [],
+      desc: 'Trofeo de fútbol con figura de jugador en chilena sobre columnas, base de madera y placa grabada a medida.' },
+    { id: 'trofeo-futbol-jugador', orden: 21, name: 'Trofeo de Fútbol con Jugador', category: 'futbol', img: 'img/disciplinas/futbol-2.jpg', thumb: 'img/disciplinas/futbol-2-mini.jpg', tags: [],
+      desc: 'Trofeo de fútbol con figura de jugador y esfera, ideal para ligas y torneos, con placa grabada.' },
+    { id: 'medalla-60', orden: 30, name: 'Medalla 60 mm', category: 'medallas', img: 'img/disciplinas/medallas-60.jpg', thumb: 'img/disciplinas/medallas-60-mini.jpg', tags: [],
+      desc: 'Medalla de 60 mm de diámetro con impresión a todo color del escudo, logo o diseño del torneo. También en terminación lisa para grabar.' },
+    { id: 'medalla-50', orden: 31, name: 'Medalla 50 mm', category: 'medallas', img: 'img/disciplinas/medallas-50.jpg', thumb: 'img/disciplinas/medallas-50-mini.jpg', tags: [],
+      desc: 'Medalla de 50 mm de diámetro con impresión a todo color del escudo, logo o diseño del torneo. También en terminación lisa para grabar.' },
+    { id: 'medalla-40', orden: 32, name: 'Medalla 40 mm', category: 'medallas', img: 'img/disciplinas/medallas-40.jpg', thumb: 'img/disciplinas/medallas-40-mini.jpg', tags: [],
+      desc: 'Medalla de 40 mm de diámetro con impresión a todo color del escudo, logo o diseño del torneo. También en terminación lisa para grabar.' },
+    { id: 'medalla-30', orden: 33, name: 'Medalla 30 mm', category: 'medallas', img: 'img/disciplinas/medallas-30.jpg', thumb: 'img/disciplinas/medallas-30-mini.jpg', tags: [],
+      desc: 'Medalla de 30 mm de diámetro con impresión a todo color del escudo, logo o diseño del torneo. También en terminación lisa para grabar.' },
+    { id: 'copas-golf', orden: 40, name: 'Copas de Golf Cromadas', category: 'golf', img: 'img/disciplinas/golf.jpg', thumb: 'img/disciplinas/golf-mini.jpg', tags: [],
+      desc: 'Copas en metal cromado terminación espejo sobre base de madera, en tres tamaños para premiar cada posición del torneo.' },
+    { id: 'copas-golf-clasicas', orden: 41, name: 'Copas de Golf Clásicas', category: 'golf', img: 'img/disciplinas/golf-2.jpg', thumb: 'img/disciplinas/golf-2-mini.jpg', tags: [],
+      desc: 'Copas clásicas en metal cromado sobre base de madera, en tres tamaños, con placa grabada.' },
+    { id: 'trofeo-golf-madera', orden: 42, name: 'Trofeo de Golf en Madera', category: 'golf', img: 'img/disciplinas/golf-3.jpg', thumb: 'img/disciplinas/golf-3-mini.jpg', tags: [],
+      desc: 'Trofeo en madera con figura de golfista y bolsa de palos en acero, texto del torneo impreso y placa con el puesto y la categoría.' },
+    { id: 'trofeos-nauticos', orden: 50, name: 'Trofeos Náuticos', category: 'nautico', img: 'img/disciplinas/nautica.jpg', thumb: 'img/disciplinas/nautica-mini.jpg', tags: [],
+      desc: 'Trofeos para regatas, clubes náuticos y federaciones, combinando acrílico, acero y madera, con el logo del club o del campeonato.' },
+    { id: 'trofeo-cabeza-caballo', orden: 60, name: 'Trofeo Cabeza de Caballo', category: 'hipicos', img: 'img/disciplinas/hipicos.jpg', thumb: 'img/disciplinas/hipicos-mini.jpg', tags: [],
+      desc: 'Trofeo con cabeza de caballo en metal sobre pedestal de madera, con placa grabada.' },
+    { id: 'trofeos-hipicos', orden: 61, name: 'Trofeos Hípicos', category: 'hipicos', img: 'img/disciplinas/hipicos-2.jpg', thumb: 'img/disciplinas/hipicos-2-mini.jpg', tags: [],
+      desc: 'Trofeos para clubes hípicos y jockey clubs, con cabeza de caballo o figura de jinete, sobre base de madera.' },
+    { id: 'trofeos-voley', orden: 70, name: 'Trofeos de Vóley', category: 'voley', img: 'img/disciplinas/voley.jpg', thumb: 'img/disciplinas/voley-mini.jpg', tags: [],
+      desc: 'Trofeos dorados con pelota o figura de jugador, sobre base de madera con placa grabada.' },
+    { id: 'copas-voley', orden: 71, name: 'Copas de Vóley con Jugador', category: 'voley', img: 'img/disciplinas/voley-2.jpg', thumb: 'img/disciplinas/voley-2-mini.jpg', tags: [],
+      desc: 'Copas con figura de jugador de vóley, en distintas terminaciones y bases, con placa grabada.' },
+    { id: 'trofeos-natacion', orden: 80, name: 'Trofeos de Natación', category: 'natacion', img: 'img/disciplinas/natacion.jpg', thumb: 'img/disciplinas/natacion-mini.jpg', tags: [],
+      desc: 'Trofeos con figura de nadador en terminación dorada sobre base de madera, en varios tamaños.' },
+    { id: 'trofeos-patin', orden: 90, name: 'Trofeos de Patín Artístico', category: 'patin', img: 'img/disciplinas/patin.jpg', thumb: 'img/disciplinas/patin-mini.jpg', tags: [],
+      desc: 'Trofeos con figura de patinadora en terminación dorada o plateada sobre base de madera.' },
+    { id: 'plaqueta-reconocimiento', orden: 100, name: 'Plaqueta de Reconocimiento', category: 'plaquetas', img: 'img/disciplinas/plaqueta-reconocimiento.jpg', thumb: 'img/disciplinas/plaqueta-reconocimiento-mini.jpg', tags: [],
+      desc: 'Cuadro de reconocimiento con marco de madera, paspartú y placa dorada impresa o grabada con el texto y logos que elijas.' },
+    { id: 'cuadros-placa-grabada', orden: 101, name: 'Cuadros con Placa Grabada', category: 'plaquetas', img: 'img/disciplinas/institucional.jpg', thumb: 'img/disciplinas/institucional-mini.jpg', tags: [],
+      desc: 'Cuadros de madera con paspartú y placa o figura en metal dorado, en distintas medidas y colores.' },
+    { id: 'cuadros-figura-metal', orden: 102, name: 'Cuadros con Figura en Metal', category: 'plaquetas', img: 'img/disciplinas/institucional-2.jpg', thumb: 'img/disciplinas/institucional-2-mini.jpg', tags: [],
+      desc: 'Cuadros con figura en metal dorado (rosa, libro, pergamino) para homenajes, aniversarios y reconocimientos.' },
+    { id: 'trofeo-figura-bronce', orden: 103, name: 'Trofeo Figura en Bronce', category: 'plaquetas', img: 'img/disciplinas/institucional-figura.jpg', thumb: 'img/disciplinas/institucional-figura-mini.jpg', tags: [],
+      desc: 'Figura en bronce fundido sobre pedestal de madera, para homenajes, aniversarios y reconocimientos institucionales.' },
+    { id: 'premio-diseno-exclusivo', orden: 104, name: 'Premio de Diseño Exclusivo', category: 'plaquetas', img: 'img/disciplinas/institucional-cita-oro.jpg', thumb: 'img/disciplinas/institucional-cita-oro-mini.jpg', tags: [],
+      desc: 'Trofeo de diseño propio en forma de vela, en metal fundido plateado o dorado sobre base de madera curva, con placa grabada. Ideal para premiaciones con varias categorías.' },
+    { id: 'plaqueta-aluminio', orden: 105, name: 'Plaqueta en Aluminio', category: 'plaquetas', img: 'img/disciplinas/institucional-placa.jpg', thumb: 'img/disciplinas/institucional-placa-mini.jpg', tags: [],
+      desc: 'Plaqueta de aluminio impresa a color con logos y texto a medida, sobre base de madera. Se entrega en estuche.' },
+    { id: 'placa-marmol', orden: 106, name: 'Placa en Mármol Grabada', category: 'plaquetas', img: 'img/disciplinas/institucional-marmol.jpg', thumb: 'img/disciplinas/institucional-marmol-mini.jpg', tags: [],
+      desc: 'Placa conmemorativa en mármol con grabado de textos, nombres y logo, para aniversarios e inauguraciones.' },
+    { id: 'copa-basquet', orden: 110, name: 'Copa de Básquet', category: 'basquet', img: 'img/disciplinas/basquet.jpg', thumb: 'img/disciplinas/basquet-mini.jpg', tags: [],
+      desc: 'Copa plateada con aro, tablero y pelota en terminación dorada, sobre base de madera con placa grabada.' },
+    { id: 'trofeos-basquet', orden: 111, name: 'Trofeos de Básquet con Columna', category: 'basquet', img: 'img/disciplinas/basquet-2.jpg', thumb: 'img/disciplinas/basquet-2-mini.jpg', tags: [],
+      desc: 'Trofeos con aro y pelota dorados sobre columna de color, en base de madera con placa grabada.' },
+    { id: 'copa-rugby-cromada', orden: 120, name: 'Copa de Rugby Cromada', category: 'rugby', img: 'img/disciplinas/rugby.jpg', thumb: 'img/disciplinas/rugby-mini.jpg', tags: [],
+      desc: 'Copa con pelota de rugby en terminación cromada espejo sostenida por hojas doradas, sobre base de madera. Personalizable con el logo del sponsor.' },
+    { id: 'copa-rugby-natural', orden: 121, name: 'Copa de Rugby con Pelota Natural', category: 'rugby', img: 'img/disciplinas/rugby-3.jpg', thumb: 'img/disciplinas/rugby-3-mini.jpg', tags: [],
+      desc: 'Copa con pelota de rugby en terminación natural sostenida por hojas doradas, sobre base de madera con placa grabada.' },
+    { id: 'trofeo-acrilico-hipico', orden: 130, name: 'Trofeo en Acrílico con Figura', category: 'acrilico', img: 'img/acrilico-jockey.jpg', thumb: 'img/thumbs/acrilico-jockey.jpg', tags: [],
+      desc: 'Placa de acrílico transparente con figura recortada en metal, medallón con el escudo del club y texto impreso, sobre base de acrílico.' },
+    { id: 'trofeo-acrilico-color', orden: 131, name: 'Trofeo en Acrílico a Color', category: 'acrilico', img: 'img/acrilico-capsf.jpg', thumb: 'img/thumbs/acrilico-capsf.jpg', tags: [],
+      desc: 'Diseño en dos placas de acrílico, una satinada y otra de color, con figura en metal dorado y logo grabado, sobre base ovalada.' },
+    { id: 'trofeo-acrilico-impreso', orden: 132, name: 'Trofeo en Acrílico Impreso', category: 'acrilico', img: 'img/acrilico-futbol.jpg', thumb: 'img/thumbs/acrilico-futbol.jpg', tags: [],
+      desc: 'Acrílico cortado a la forma del diseño e impreso a todo color, con texto grabado y base de madera con placa.' },
   ];
 
   const FILTERS = [
     { id: 'all',           label: 'Todas',           test: () => true },
     { id: 'nacional',      label: 'Nacionales',      test: p => p.category === 'nacional' },
     { id: 'internacional', label: 'Internacionales', test: p => p.category === 'internacional' },
-    { id: 'acrilico',      label: 'Acrílicos',       test: p => p.category === 'acrilico', empty: 'en acrílico' },
+    { id: 'futbol',        label: 'Fútbol',          test: p => p.category === 'futbol' },
+    { id: 'medallas',      label: 'Medallas',        test: p => p.category === 'medallas' },
+    { id: 'plaquetas',     label: 'Institucionales', test: p => p.category === 'plaquetas' },
+    { id: 'basquet',       label: 'Básquet',         test: p => p.category === 'basquet' },
+    { id: 'rugby',         label: 'Rugby',           test: p => p.category === 'rugby' },
+    { id: 'golf',          label: 'Golf',            test: p => p.category === 'golf' },
+    { id: 'hipicos',       label: 'Hípicos',         test: p => p.category === 'hipicos' },
+    { id: 'voley',         label: 'Vóley',           test: p => p.category === 'voley' },
+    { id: 'natacion',      label: 'Natación',        test: p => p.category === 'natacion' },
+    { id: 'patin',         label: 'Patín',           test: p => p.category === 'patin' },
     { id: 'nautico',       label: 'Náuticos',        test: p => p.category === 'nautico',  empty: 'náuticos' },
+    { id: 'acrilico',      label: 'Acrílicos',       test: p => p.category === 'acrilico', empty: 'en acrílico' },
   ];
 
   /* ---------- Ficha técnica de cada modelo ----------
@@ -75,7 +145,7 @@
   const SPEC_LABELS = { altura: 'Altura', base: 'Base', peso: 'Peso', material: 'Material', terminacion: 'Terminación' };
   const specsOf = id => Object.entries(SPECS[id] || {}).filter(([, v]) => String(v).trim());
 
-  const CATEGORY_LABEL = { nacional: 'Copa nacional', internacional: 'Copa internacional', acrilico: 'Acrílico', nautico: 'Náutico' };
+  const CATEGORY_LABEL = { nacional: 'Copa nacional', internacional: 'Copa internacional', acrilico: 'Acrílico', nautico: 'Náutico', futbol: 'Fútbol', medallas: 'Medalla', plaquetas: 'Institucional', basquet: 'Básquet', rugby: 'Rugby', golf: 'Golf', hipicos: 'Hípico', voley: 'Vóley', natacion: 'Natación', patin: 'Patín' };
   const TAG_CLASS = { 'Más pedida': 'tag--popular', 'Réplica Detallada': 'tag--replica' };
   const STORAGE_KEY = 'jr_cart_v1';
   const NOTE_KEY = 'jr_engraving_v1';
@@ -120,29 +190,66 @@
   /* =========================================================
      FILTROS
      ========================================================= */
+  const VISIBLE_FILTERS = 4; // filtros que se ven siempre; el resto va en "Más categorías"
+  let filtersOpen = false;
+
   function renderFilters() {
-    el.filters.innerHTML = FILTERS.map(f => {
+    const chip = (f, extra = '') => {
       const n = PRODUCTS.filter(f.test).length;
-      return `<button class="chip" data-filter="${f.id}" aria-pressed="${f.id === state.filter}">${f.label} <small>${n}</small></button>`;
-    }).join('');
+      return `<button class="chip${extra}" data-filter="${f.id}" aria-pressed="${f.id === state.filter}">${f.label} <small>${n}</small></button>`;
+    };
+    const main = FILTERS.slice(0, VISIBLE_FILTERS);
+    const more = FILTERS.slice(VISIBLE_FILTERS);
+    // Si el filtro elegido está entre los ocultos, se muestra igual junto a los principales
+    const activeHidden = !filtersOpen && more.find(f => f.id === state.filter);
+    el.filters.innerHTML =
+      main.map(f => chip(f)).join('') +
+      (activeHidden ? chip(activeHidden) : '') +
+      (more.length ? `<button type="button" class="chip chip--more" data-more aria-expanded="${filtersOpen}" aria-controls="moreFilters">
+          ${filtersOpen ? 'Menos categorías' : `Más categorías <small>${more.length}</small>`}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>` : '') +
+      `<div class="chips__more${filtersOpen ? ' is-open' : ''}" id="moreFilters">${filtersOpen ? more.map(f => chip(f)).join('') : ''}</div>`;
   }
 
   el.filters.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { filtersOpen = !filtersOpen; renderFilters(); return; }
     const btn = e.target.closest('[data-filter]');
     if (!btn || btn.dataset.filter === state.filter) return;
     state.filter = btn.dataset.filter;
-    el.filters.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === btn));
-    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    // Al elegir una categoría de las ocultas, el panel se cierra y la elegida queda visible
+    if (filtersOpen && FILTERS.findIndex(f => f.id === state.filter) >= VISIBLE_FILTERS) filtersOpen = false;
+    gridExpanded = false;
+    renderFilters();
     renderProducts();
   });
 
   /* =========================================================
      PRODUCTOS
      ========================================================= */
+  let gridExpanded = false;
+  document.getElementById('gridMoreBtn')?.addEventListener('click', () => {
+    gridExpanded = !gridExpanded;
+    renderProducts();
+    if (!gridExpanded) document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   function renderProducts() {
     const f = FILTERS.find(x => x.id === state.filter);
-    const list = PRODUCTS.filter(f.test).sort((a, b) => a.orden - b.orden);
-    el.results.textContent = plural(list.length, 'modelo', 'modelos');
+    const all = PRODUCTS.filter(f.test).sort((a, b) => a.orden - b.orden);
+    el.results.textContent = plural(all.length, 'modelo', 'modelos');
+
+    // En "Todas" se muestra una selección corta; el resto aparece con "Ver todas"
+    const limit = window.matchMedia('(min-width: 1080px)').matches ? 8 : 6;
+    const collapsed = state.filter === 'all' && !gridExpanded && all.length > limit;
+    const list = collapsed ? all.slice(0, limit) : all;
+    const gm = document.getElementById('gridMore');
+    if (gm) {
+      gm.hidden = !(state.filter === 'all' && all.length > limit);
+      document.getElementById('gridMoreBtn').innerHTML = collapsed
+        ? `Ver todas <small>(${all.length})</small> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`
+        : `Ver menos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>`;
+    }
 
     // Categoría sin modelos cargados todavía: mensaje + consulta por WhatsApp
     if (!list.length) {
@@ -162,7 +269,7 @@
 
     el.grid.innerHTML = list.map((p, i) => `
       <article class="card" style="--i:${i}" data-id="${p.id}">
-        <button class="card__media" data-view="${p.id}" aria-label="Ver ${p.name} en grande">
+        <button class="card__media" data-view="${p.id}" aria-label="Ver ${p.name} en grande" style="--bg: url('${p.thumb}')">
           ${media(p)}
           ${p.tags.length ? `<div class="tags">${p.tags.map(t => `<span class="tag ${TAG_CLASS[t] || ''}">${t}</span>`).join('')}</div>` : ''}
           <span class="card__zoom" aria-hidden="true">

@@ -1324,3 +1324,94 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 .discipline__frames--3 .discipline__frame:nth-child(3) { z-index: 2; opacity: 0; animation: frameSwap3c 4.2s ease-in-out infinite; }
 @keyframes frameSwap3b { 0%, 28% { opacity: 0; } 34%, 94% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes frameSwap3c { 0%, 61% { opacity: 0; } 67%, 94% { opacity: 1; } 100% { opacity: 0; } }
+
+/* v30 — 12 disciplinas: 3 filas de 4 en computadora */
+@media (min-width: 900px) {
+  .disciplines__grid .discipline, .disciplines__grid .discipline:nth-last-child(-n+3) { grid-column: span 3 !important; }
+  .disciplines__grid .discipline:nth-last-child(-n+3) .discipline__btn { flex-direction: column; align-items: flex-start; gap: .55rem; }
+  .discipline:is(:nth-child(11)) .discipline__preview { left: 50%; right: auto; transform: translate(-50%, 8px) scale(.96); }
+  .discipline:is(:nth-child(11)):hover .discipline__preview { transform: translate(-50%, 0) scale(1); }
+  .discipline:is(:nth-child(12)) .discipline__preview { left: auto; right: 0; transform: translate(0, 8px) scale(.96); }
+  .discipline:is(:nth-child(12)):hover .discipline__preview { transform: translate(0, 0) scale(1); }
+}
+
+/* v31 — Vista previa con 4 fotos, en ciclo */
+.discipline__frames--4 .discipline__frame:nth-child(2) { animation: fs4b 5.6s ease-in-out infinite; }
+.discipline__frames--4 .discipline__frame:nth-child(3) { z-index: 2; opacity: 0; animation: fs4c 5.6s ease-in-out infinite; }
+.discipline__frames--4 .discipline__frame:nth-child(4) { z-index: 3; opacity: 0; animation: fs4d 5.6s ease-in-out infinite; }
+@keyframes fs4b { 0%, 20% { opacity: 0; } 25%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fs4c { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fs4d { 0%, 70% { opacity: 0; } 75%, 95% { opacity: 1; } 100% { opacity: 0; } }
+
+/* v32 — Miniaturas de la vitrina en fila horizontal arriba */
+.vitrina__thumbs { flex-direction: row; flex-wrap: wrap; max-width: calc(100% - 5rem); }
+
+/* v33 — Vista previa con 5 fotos, en ciclo */
+.discipline__frames--5 .discipline__frame:nth-child(2) { animation: fs5b 7s ease-in-out infinite; }
+.discipline__frames--5 .discipline__frame:nth-child(3) { z-index: 2; opacity: 0; animation: fs5c 7s ease-in-out infinite; }
+.discipline__frames--5 .discipline__frame:nth-child(4) { z-index: 3; opacity: 0; animation: fs5d 7s ease-in-out infinite; }
+.discipline__frames--5 .discipline__frame:nth-child(5) { z-index: 4; opacity: 0; animation: fs5e 7s ease-in-out infinite; }
+@keyframes fs5b { 0%, 16% { opacity: 0; } 20%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fs5c { 0%, 36% { opacity: 0; } 40%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fs5d { 0%, 56% { opacity: 0; } 60%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fs5e { 0%, 76% { opacity: 0; } 80%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+/* v34 — Catálogo ampliado: fondo difuminado para fotos apaisadas y filtros en varias filas */
+.card__media::before {
+  content: ""; position: absolute; inset: -20px; z-index: 0; pointer-events: none;
+  background: var(--bg) center / cover no-repeat; filter: blur(18px) brightness(1.04);
+  opacity: 0; transition: opacity .4s ease;
+}
+.card__media::before { display: none; } /* fondo liso claro: más prolijo que el difuminado */
+.card__media:has(img.is-loaded) .placeholder { display: none; }
+@media (min-width: 760px) {
+  .chips { flex-wrap: wrap; overflow: visible; }
+  .toolbar { grid-template-columns: 1fr; }
+  .toolbar__right { justify-content: flex-end; }
+}
+
+/* v35 — Vista previa con 8 fotos, en ciclo */
+.discipline__frames--8 .discipline__frame:nth-child(2) { z-index: 2; opacity: 0; animation: fs8_2 11.2s ease-in-out infinite; }
+@keyframes fs8_2 { 0%, 10.5% { opacity: 0; } 12.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--8 .discipline__frame:nth-child(3) { z-index: 3; opacity: 0; animation: fs8_3 11.2s ease-in-out infinite; }
+@keyframes fs8_3 { 0%, 23.0% { opacity: 0; } 25.0%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--8 .discipline__frame:nth-child(4) { z-index: 4; opacity: 0; animation: fs8_4 11.2s ease-in-out infinite; }
+@keyframes fs8_4 { 0%, 35.5% { opacity: 0; } 37.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--8 .discipline__frame:nth-child(5) { z-index: 5; opacity: 0; animation: fs8_5 11.2s ease-in-out infinite; }
+@keyframes fs8_5 { 0%, 48.0% { opacity: 0; } 50.0%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--8 .discipline__frame:nth-child(6) { z-index: 6; opacity: 0; animation: fs8_6 11.2s ease-in-out infinite; }
+@keyframes fs8_6 { 0%, 60.5% { opacity: 0; } 62.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--8 .discipline__frame:nth-child(7) { z-index: 7; opacity: 0; animation: fs8_7 11.2s ease-in-out infinite; }
+@keyframes fs8_7 { 0%, 73.0% { opacity: 0; } 75.0%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--8 .discipline__frame:nth-child(8) { z-index: 8; opacity: 0; animation: fs8_8 11.2s ease-in-out infinite; }
+@keyframes fs8_8 { 0%, 85.5% { opacity: 0; } 87.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+/* v36 — Filtros del catálogo: siempre en varias filas, nunca cortados */
+.chips { flex-wrap: wrap; overflow: visible; }
+@media (max-width: 759px) {
+  .toolbar { position: static; margin-inline: 0; padding-inline: 0; }
+  .chips { gap: .4rem; }
+  .chip { min-height: 34px; padding: 0 .75rem; font-size: .78rem; }
+  .chip small { font-size: .66rem; }
+}
+.hero__visual--photo .studio__spot { width: 100%; left: 0; transform: none; }
+.discipline__btn { min-width: 0; }
+.discipline__btn > span:last-child { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 379px) {
+  .discipline__btn { flex-direction: column; align-items: flex-start; gap: .5rem; padding: .75rem; font-size: .84rem; }
+  .discipline__icon { width: 36px; height: 36px; }
+}
+
+/* v37 — "Más categorías": desplegable de filtros */
+.chip--more { border-style: dashed; border-color: var(--gold-line); color: var(--gold-light); gap: .45rem; }
+.chip--more svg { transition: transform .3s ease; }
+.chip--more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.chips__more { display: none; width: 100%; flex-wrap: wrap; gap: inherit; }
+.chips__more.is-open { display: flex; animation: rise .35s var(--ease); padding-top: .15rem; }
+@media (min-width: 760px) { .toolbar { grid-template-columns: 1fr auto; align-items: start; } .toolbar__right { padding-top: .6rem; } }
+
+/* v38 — "Ver todas" debajo del catálogo */
+.grid-more { display: flex; justify-content: center; margin-top: 1.8rem; }
+.grid-more[hidden] { display: none; }
+.grid-more .btn { border-color: var(--gold-line); color: var(--gold-light); }
+.grid-more .btn small { opacity: .7; font-weight: 600; }
