@@ -197,6 +197,7 @@ img.is-loaded { opacity: 1; }
   margin: 1.1rem 0 1rem;
   animation: rise .9s .08s var(--ease) both;
 }
+.hero__kicker { display: block; margin-bottom: .7rem; font-family: Manrope, system-ui, sans-serif; font-size: .8rem; font-weight: 700; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); }
 .hero__lead { color: var(--silver); font-size: clamp(1rem, 2.8vw, 1.14rem); max-width: 34rem; animation: rise .9s .16s var(--ease) both; }
 .hero__lead strong { color: var(--text); font-weight: 700; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; animation: rise .9s .24s var(--ease) both; }
