@@ -23,9 +23,9 @@ Productos — foto grande (vitrina con zoom) 1200x1600 + versión liviana en thu
   copa-del-rey.jpg               Copa del Rey Réplica
 
 Trabajos corporativos (sección "Diseños Exclusivos y Corporativos")
-  corporativo-cocacola-1.png     Legacy Cup (Reginald Lee / Coca-Cola)
-  corporativo-cocacola-2.png     Quality Trophy – Coca-Cola South Latin
-  corporativo-cocacola-3.png     Premio Exclusivo Coca-Cola
+  corporativo-cocacola-1.jpg     Legacy Cup (Reginald Lee / Coca-Cola)
+  corporativo-cocacola-2.jpg     Quality Trophy – Coca-Cola South Latin
+  corporativo-cocacola-3.jpg     Premio Exclusivo Coca-Cola
 
 Otras
   taller.jpg           Foto del taller (sección "Personalización")
