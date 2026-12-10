@@ -35,6 +35,5 @@ Para sumar una foto nueva: vertical 3:4 (por ejemplo 1200x1600), menos de 300 KB
 guardala como img/NOMBRE.jpg y una copia de 600x800 como img/thumbs/NOMBRE.jpg.
 Mientras falte, la web muestra un trofeo dorado de reemplazo.
 
-CDN: las fotos de productos, disciplinas y corporativos se cargan desde jsDelivr, que las toma de este
-repositorio (rama main). No borrar la carpeta img/. Si cambiás una foto, usá un nombre nuevo
-(con el mismo nombre puede tardar hasta 12 horas en actualizarse).
+CDN: las fotos de productos, disciplinas y corporativos se cargan con Cloudinary (cuenta wgesppa2), que las
+toma de https://jrpremio.com.ar/img/. No borrar la carpeta img/. Si cambiás una foto, usá un nombre nuevo.

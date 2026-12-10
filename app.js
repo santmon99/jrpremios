@@ -101,8 +101,8 @@
       desc: 'Acrílico cortado a la forma del diseño e impreso a todo color, con texto grabado y base de madera con placa.' },
   ];
 
-  // Las fotos de productos se sirven desde jsDelivr (copia de la carpeta img/ del repositorio en GitHub)
-  const CDN = 'https://cdn.jsdelivr.net/gh/santmon99/jrpremios@main/';
+  // Las fotos de productos se sirven con Cloudinary, que las toma de jrpremio.com.ar/img/ y las optimiza
+  const CDN = 'https://res.cloudinary.com/wgesppa2/image/fetch/f_auto,q_auto/https://jrpremio.com.ar/';
   PRODUCTS.forEach(p => { p.img = CDN + p.img; p.thumb = CDN + p.thumb; });
 
   const FILTERS = [
