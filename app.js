@@ -726,6 +726,13 @@
 
   /* ---------- Init ---------- */
   const year = $('#year'); if (year) year.textContent = new Date().getFullYear();
+  // Aviso "sitio en construcción": se puede cerrar y se recuerda en este navegador
+  const notice = $('#notice');
+  if (notice) {
+    try { if (localStorage.getItem('jr-notice-closed') === '1') notice.hidden = true; } catch (e) {}
+    const nClose = $('#noticeClose');
+    if (nClose) nClose.addEventListener('click', () => { notice.hidden = true; try { localStorage.setItem('jr-notice-closed', '1'); } catch (e) {} });
+  }
   renderFilters();
   renderProducts();
   renderCart();

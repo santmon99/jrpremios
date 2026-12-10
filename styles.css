@@ -1382,3 +1382,17 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 @keyframes fs7_6 { 0%, 69.4% { opacity: 0; } 71.4%, 97% { opacity: 1; } 100% { opacity: 0; } }
 .discipline__frames--7 .discipline__frame:nth-child(7) { z-index: 7; opacity: 0; animation: fs7_7 9.8s ease-in-out infinite; }
 @keyframes fs7_7 { 0%, 83.7% { opacity: 0; } 85.7%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+/* =========================================================
+   v39 — Aviso "sitio en construcción"
+   ========================================================= */
+.notice { position: relative; z-index: 51; display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .55rem 2.75rem .55rem 1rem; background: linear-gradient(90deg, rgba(212,175,55,.08), rgba(212,175,55,.16), rgba(212,175,55,.08)); border-bottom: 1px solid var(--gold-line); color: var(--silver); font-size: .8rem; line-height: 1.45; text-align: center; }
+.notice[hidden] { display: none; }
+.notice__text { margin: 0; }
+.notice__text strong { color: var(--gold-light, #f3d98b); font-weight: 700; }
+.notice__dot { display: inline-block; width: 7px; height: 7px; margin-right: .45rem; border-radius: 50%; background: var(--gold); vertical-align: .08em; box-shadow: 0 0 0 0 rgba(212,175,55,.6); animation: noticePulse 2.2s ease-out infinite; }
+@keyframes noticePulse { 0% { box-shadow: 0 0 0 0 rgba(212,175,55,.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(212,175,55,0); } }
+.notice__close { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, background .2s; }
+.notice__close:hover, .notice__close:focus-visible { color: var(--gold); background: rgba(212,175,55,.1); }
+@media (max-width: 520px) { .notice { font-size: .74rem; justify-content: flex-start; text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .notice__dot { animation: none; } }
