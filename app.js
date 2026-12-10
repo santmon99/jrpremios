@@ -71,8 +71,6 @@
       desc: 'Trofeos con figura de nadador en terminación dorada sobre base de madera, en varios tamaños.' },
     { id: 'trofeos-patin', orden: 90, name: 'Trofeos de Patín Artístico', category: 'patin', img: 'img/disciplinas/patin.jpg', thumb: 'img/disciplinas/patin-mini.jpg', tags: [],
       desc: 'Trofeos con figura de patinadora en terminación dorada o plateada sobre base de madera.' },
-    { id: 'plaqueta-reconocimiento', orden: 100, name: 'Plaqueta de Reconocimiento', category: 'plaquetas', img: 'img/disciplinas/plaqueta-reconocimiento.jpg', thumb: 'img/disciplinas/plaqueta-reconocimiento-mini.jpg', tags: [],
-      desc: 'Cuadro de reconocimiento con marco de madera, paspartú y placa dorada impresa o grabada con el texto y logos que elijas.' },
     { id: 'cuadros-placa-grabada', orden: 101, name: 'Cuadros con Placa Grabada', category: 'plaquetas', img: 'img/disciplinas/institucional.jpg', thumb: 'img/disciplinas/institucional-mini.jpg', tags: [],
       desc: 'Cuadros de madera con paspartú y placa o figura en metal dorado, en distintas medidas y colores.' },
     { id: 'cuadros-figura-metal', orden: 102, name: 'Cuadros con Figura en Metal', category: 'plaquetas', img: 'img/disciplinas/institucional-2.jpg', thumb: 'img/disciplinas/institucional-2-mini.jpg', tags: [],

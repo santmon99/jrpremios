@@ -1368,3 +1368,17 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 .grid-more[hidden] { display: none; }
 .grid-more .btn { border-color: var(--gold-line); color: var(--gold-light); }
 .grid-more .btn small { opacity: .7; font-weight: 600; }
+
+/* Plaquetas institucionales: ciclo de 7 fotos */
+.discipline__frames--7 .discipline__frame:nth-child(2) { z-index: 2; opacity: 0; animation: fs7_2 9.8s ease-in-out infinite; }
+@keyframes fs7_2 { 0%, 12.3% { opacity: 0; } 14.3%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--7 .discipline__frame:nth-child(3) { z-index: 3; opacity: 0; animation: fs7_3 9.8s ease-in-out infinite; }
+@keyframes fs7_3 { 0%, 26.6% { opacity: 0; } 28.6%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--7 .discipline__frame:nth-child(4) { z-index: 4; opacity: 0; animation: fs7_4 9.8s ease-in-out infinite; }
+@keyframes fs7_4 { 0%, 40.9% { opacity: 0; } 42.9%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--7 .discipline__frame:nth-child(5) { z-index: 5; opacity: 0; animation: fs7_5 9.8s ease-in-out infinite; }
+@keyframes fs7_5 { 0%, 55.1% { opacity: 0; } 57.1%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--7 .discipline__frame:nth-child(6) { z-index: 6; opacity: 0; animation: fs7_6 9.8s ease-in-out infinite; }
+@keyframes fs7_6 { 0%, 69.4% { opacity: 0; } 71.4%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.discipline__frames--7 .discipline__frame:nth-child(7) { z-index: 7; opacity: 0; animation: fs7_7 9.8s ease-in-out infinite; }
+@keyframes fs7_7 { 0%, 83.7% { opacity: 0; } 85.7%, 97% { opacity: 1; } 100% { opacity: 0; } }
