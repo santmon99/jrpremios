@@ -402,7 +402,7 @@
     const lines = Object.entries(state.cart).map(([id, q]) => `• ${q} x ${byId(id).name}`);
     const note = el.note.value.trim().replace(/\s+\n/g, '\n');
     return [
-      '¡Hola Fábrica JR! 🏆 Quiero pedir un presupuesto por:',
+      '¡Hola JR Premios! 🏆 Quiero pedir un presupuesto por:',
       '',
       '*MODELOS*',
       ...lines,
