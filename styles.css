@@ -1396,3 +1396,7 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 .notice__close:hover, .notice__close:focus-visible { color: var(--gold); background: rgba(212,175,55,.1); }
 @media (max-width: 520px) { .notice { font-size: .74rem; justify-content: flex-start; text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .notice__dot { animation: none; } }
+
+/* v40 — Correo en el footer */
+.footer__mail { color: var(--text); font-weight: 600; overflow-wrap: anywhere; transition: color .25s; }
+.footer__mail:hover { color: var(--gold-light); }
