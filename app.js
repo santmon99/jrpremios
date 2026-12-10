@@ -101,6 +101,10 @@
       desc: 'Acrílico cortado a la forma del diseño e impreso a todo color, con texto grabado y base de madera con placa.' },
   ];
 
+  // Las fotos de productos se sirven desde jsDelivr (copia de la carpeta img/ del repositorio en GitHub)
+  const CDN = 'https://cdn.jsdelivr.net/gh/santmon99/jrpremios@main/';
+  PRODUCTS.forEach(p => { p.img = CDN + p.img; p.thumb = CDN + p.thumb; });
+
   const FILTERS = [
     { id: 'all',           label: 'Todas',           test: () => true },
     { id: 'nacional',      label: 'Nacionales',      test: p => p.category === 'nacional' },
@@ -563,6 +567,7 @@
       if (wide) el.vStage.style.setProperty('--stage-solid', edgeColor(el.vImg));
     };
     el.vImg.onerror = () => el.vStage.classList.remove('has-photo');
+    el.vImg.crossOrigin = 'anonymous'; // permite leer el color de la foto aunque venga del CDN
     el.vImg.src = src;
     el.vStage.style.setProperty('--stage-bg', `url("${src}")`);
     setZoom(1);
