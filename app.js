@@ -466,7 +466,7 @@
   /* =========================================================
      VITRINA (modal con zoom)
      ========================================================= */
-  let vProduct = null, vOrigin = null, zoom = 1;
+  let vProduct = null, vOrigin = null, zoom = 1, vGallery = null;
   const ZOOM_STEPS = [1, 2, 3];
   const isVitrinaOpen = () => el.vitrina.classList.contains('is-open');
 
@@ -524,11 +524,12 @@
 
     // Varias fotos: miniaturas para pasar de una a otra
     const imgs = p.images && p.images.length > 1 ? p.images : null;
-    // En las disciplinas no se muestran miniaturas: las fotos pasan solas
-    const auto = !!(imgs && p.showcase);
-    el.vThumbs.hidden = !imgs || auto;
-    stopAutoPlay();
-    if (auto) startAutoPlay(imgs);
+    // En las disciplinas no hay miniaturas: se pasa de foto con flechas a los costados
+    const arrows = !!(imgs && p.showcase);
+    el.vThumbs.hidden = !imgs || arrows;
+    vGallery = arrows ? { imgs, i: 0 } : null;
+    el.vitrina.classList.toggle('has-arrows', arrows);
+    if (arrows) imgs.forEach(src => { new Image().src = src; }); // precarga para que el cambio sea instantáneo
     el.vThumbs.innerHTML = imgs ? imgs.map((src, i) =>
       `<button type="button" class="vitrina__thumb${i === 0 ? ' is-active' : ''}" data-src="${src}" aria-label="Ver foto ${i + 1} de ${imgs.length}"><img src="${src}" alt=""></button>`).join('') : '';
 
@@ -540,18 +541,12 @@
     setTimeout(() => $('.vitrina__close').focus({ preventScroll: true }), 80);
   }
 
-  // Pasa solo a la foto siguiente cada pocos segundos (se pausa mientras la foto está ampliada)
-  let autoTimer = null;
-  function stopAutoPlay() { clearInterval(autoTimer); autoTimer = null; }
-  function startAutoPlay(imgs) {
-    imgs.forEach(src => { new Image().src = src; }); // precarga para que el cambio sea instantáneo
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let i = 0;
-    autoTimer = setInterval(() => {
-      if (zoom > 1 || document.hidden) return;
-      i = (i + 1) % imgs.length;
-      loadStageImage(imgs[i]);
-    }, 4000);
+  // Flechas: foto anterior / siguiente (en bucle)
+  function stepGallery(dir) {
+    if (!vGallery) return;
+    const n = vGallery.imgs.length;
+    vGallery.i = (vGallery.i + dir + n) % n;
+    loadStageImage(vGallery.imgs[vGallery.i]);
   }
 
   // Color promedio del borde superior de una foto (para rellenar sin cortes)
@@ -584,7 +579,6 @@
   }
 
   function closeVitrina(restoreFocus = true) {
-    stopAutoPlay();
     el.vitrina.classList.remove('is-open');
     el.vitrina.setAttribute('aria-hidden', 'true');
     unlockScroll();
@@ -624,6 +618,11 @@
     loadStageImage(t.dataset.src);
   });
 
+  el.vitrina.addEventListener('click', e => {
+    const a = e.target.closest('.vitrina__arrow');
+    if (a) stepGallery(a.dataset.dir === 'next' ? 1 : -1);
+  });
+
   el.vAdd.addEventListener('click', () => {
     if (!vProduct) return;
     addToCart(vProduct.id);
@@ -650,7 +649,7 @@
 
   let drag = null;
   el.vStage.addEventListener('pointerdown', e => {
-    if (e.target.closest('.vitrina__zoom, .vitrina__thumbs') || !el.vStage.classList.contains('has-photo')) return;
+    if (e.target.closest('.vitrina__zoom, .vitrina__thumbs, .vitrina__arrow') || !el.vStage.classList.contains('has-photo')) return;
     drag = { x: e.clientX, y: e.clientY, moved: false };
     if (zoom > 1) el.vStage.setPointerCapture(e.pointerId);
   });
@@ -693,6 +692,8 @@
   document.addEventListener('keydown', e => {
     if (isVitrinaOpen()) {
       if (e.key === 'Escape') closeVitrina();
+      if (e.key === 'ArrowRight') stepGallery(1);
+      if (e.key === 'ArrowLeft') stepGallery(-1);
       if (e.key === 'Tab') trapFocus(el.vitrina, e);
       return;
     }

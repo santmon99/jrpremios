@@ -1409,3 +1409,14 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 .hero__brandtext span { font-size: clamp(1.2rem, 4.8vw, 1.75rem); color: var(--gold-light); }
 .header .brand__text small, .brand__text small { font-size: 1.1rem; letter-spacing: .03em; }
 @media (max-width: 359px) { .hero__brandtext span { letter-spacing: .02em; } }
+
+/* v16 — Flechas laterales para pasar de foto en las disciplinas */
+.vitrina__arrow { display: none; position: absolute; top: 50%; z-index: 4; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%;
+  align-items: center; justify-content: center; cursor: pointer; color: var(--gold-light, #f1d98a);
+  background: rgba(10, 10, 11, .62); border: 1px solid var(--gold-line, rgba(212, 175, 55, .45));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s, transform .2s, color .2s; }
+.vitrina__arrow--prev { left: .8rem; }
+.vitrina__arrow--next { right: .8rem; }
+.vitrina.has-arrows .vitrina__arrow { display: inline-flex; }
+.vitrina__arrow:hover { background: rgba(10, 10, 11, .85); color: #fff; transform: scale(1.06); }
+.vitrina__arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
