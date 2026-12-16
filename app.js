@@ -43,6 +43,8 @@
       desc: 'Trofeo de fútbol con figura de jugador en chilena sobre columnas, base de madera y placa grabada a medida.' },
     { id: 'trofeo-futbol-jugador', orden: 21, name: 'Trofeo de Fútbol con Jugador', category: 'futbol', img: 'img/disciplinas/futbol-2.jpg', thumb: 'img/disciplinas/futbol-2-mini.jpg', tags: [],
       desc: 'Trofeo de fútbol con figura de jugador y esfera, ideal para ligas y torneos, con placa grabada.' },
+    { id: 'trofeo-futbol-balon', orden: 22, name: 'Trofeo de Fútbol con Balón Dorado', category: 'futbol', img: 'img/disciplinas/futbol-3.jpg', thumb: 'img/disciplinas/futbol-3-mini.jpg', tags: [],
+      desc: 'Trofeo de fútbol con figura de jugador en chilena sobre balón dorado, estructura metálica y base de madera, con medallón a elección.' },
     { id: 'medalla-60', orden: 30, name: 'Medalla 60 mm', category: 'medallas', img: 'img/disciplinas/medallas-60.jpg', thumb: 'img/disciplinas/medallas-60-mini.jpg', tags: [],
       desc: 'Medalla de 60 mm de diámetro con impresión a todo color del escudo, logo o diseño del torneo. También en terminación lisa para grabar.' },
     { id: 'medalla-50', orden: 31, name: 'Medalla 50 mm', category: 'medallas', img: 'img/disciplinas/medallas-50.jpg', thumb: 'img/disciplinas/medallas-50-mini.jpg', tags: [],
