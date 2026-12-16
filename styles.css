@@ -1464,3 +1464,8 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 .card__ficha span { color: #111; font-weight: 700; text-shadow: 0 0 3px rgba(255, 255, 255, .85), 0 0 8px rgba(255, 255, 255, .6); }
 .card__ficha span { text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 9px rgba(255, 255, 255, .8); }
 .showcase__media .card__ficha span { color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, .95), 0 1px 3px rgba(0, 0, 0, .9), 0 0 8px rgba(0, 0, 0, .7); }
+
+/* v21 — Ficha: todo el texto en negro y sin sombra */
+.vitrina__ficha, .vitrina__ficha dt, .vitrina__ficha dd, .vitrina__ficha::after,
+.card__ficha span, .showcase__media .card__ficha span { color: #000; text-shadow: none; }
+.vitrina__ficha::after { opacity: 1; }
