@@ -1475,3 +1475,7 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 @media (max-width: 700px) { .vitrina__ficha { top: auto; bottom: 4.2rem; left: 6%; max-width: 50%; } }
 .vitrina__ficha { max-width: 34%; left: 5%; }
 @media (max-width: 700px) { .vitrina__ficha { bottom: 5.4rem; max-width: 46%; left: 5%; } }
+
+/* v23 — Ficha: Metal, Altura y Diámetro de base (tres líneas, en negro) */
+.vitrina__ficha div[data-k="base"], .vitrina__ficha div[data-k="material"], .vitrina__ficha div[data-k="ancho"] { display: block; }
+@media (max-width: 700px) { .vitrina__ficha div[data-k="base"], .vitrina__ficha div[data-k="material"], .vitrina__ficha div[data-k="ancho"] { display: block; } .vitrina__ficha { max-width: 52%; } }

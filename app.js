@@ -125,73 +125,73 @@
        material: 'Metal fundido y madera', terminacion: 'Plateado espejo'
      Los campos vacíos no se muestran en la web. */
   const SPECS = {
-    'libertadores':              { altura: '45 cm', base: '14 cm de diámetro', peso: '3,2 kg', material: 'Metal fundido y madera', terminacion: 'Plateado espejo' }, // Copa Libertadores Réplica
-    'sudamericana':              { altura: '42 cm', base: '15 cm de diámetro', peso: '2,8 kg', material: 'Metal fundido y madera', terminacion: 'Plateado espejo' }, // Copa Sudamericana
-    'copa-argentina':            { altura: '50 cm', base: '16 cm de diámetro', peso: '3,5 kg', material: 'Aluminio fundido', terminacion: 'Plateado con detalles celestes' }, // Copa Argentina Réplica
-    'copa-argentina-ca':         { altura: '48 cm', base: '15 cm de diámetro', peso: '3 kg', material: 'Metal facetado', terminacion: 'Plateado espejo' }, // Copa Argentina (Edición Moderna)
-    'supercopa-argentina':       { altura: '40 cm', base: '14 cm de diámetro', peso: '2,6 kg', material: 'Metal y madera', terminacion: 'Plateado y dorado' }, // Supercopa Argentina
-    'supercopa-internacional':   { altura: '38 cm', base: '13 cm de diámetro', peso: '2,4 kg', material: 'Metal', terminacion: 'Espejo' }, // Supercopa Internacional
-    'liga-profesional':          { altura: '44 cm', base: '16 cm de diámetro', peso: '3,1 kg', material: 'Aluminio fundido', terminacion: 'Plateado espejo' }, // Copa De La Liga Profesional
-    'conmebol':                  { altura: '40 cm', base: '14 cm de diámetro', peso: '2,7 kg', material: 'Metal y madera', terminacion: 'Plateado espejo' }, // Copa Conmebol
-    'campeon-liga':              { altura: '46 cm', base: '15 cm de diámetro', peso: '3,3 kg', material: 'Metal y madera lustrada', terminacion: 'Plateado espejo' }, // Trofeo Campeón de Liga (LPF)
-    'copa-maradona':             { altura: '42 cm', base: '15 cm de diámetro', peso: '2,9 kg', material: 'Metal y madera lustrada', terminacion: 'Cromado' }, // Copa Diego Armando Maradona
-    'suruga-bank':               { altura: '38 cm', base: '14 cm de diámetro', peso: '2,5 kg', material: 'Metal y madera', terminacion: 'Plateado y dorado' }, // Copa Suruga Bank
-    'intercontinental':          { altura: '40 cm', base: '14 cm de diámetro', peso: '2,8 kg', material: 'Metal y madera', terminacion: 'Dorado y plateado' }, // Copa Intercontinental
-    'copa-del-rey':              { altura: '50 cm', base: '17 cm de diámetro', peso: '3,6 kg', material: 'Metal y madera lustrada', terminacion: 'Plateado espejo con esmalte' }, // Copa del Rey Réplica
-    'trofeo-futbol-columnas':    { altura: '55 cm', base: '20 x 14 cm', peso: '2,4 kg', material: 'Metal, plástico dorado y madera', terminacion: 'Dorado' }, // Trofeo de Fútbol con Columnas
-    'trofeo-futbol-jugador':     { altura: '42 cm', base: '11 cm de diámetro', peso: '0,9 kg', material: 'Plástico dorado y base negra', terminacion: 'Dorado y plateado' }, // Trofeo de Fútbol con Jugador
-    'trofeo-futbol-balon':       { altura: '48 cm', base: '18 x 8 cm', peso: '1,3 kg', material: 'Metal, plástico y madera', terminacion: 'Dorado' }, // Trofeo de Fútbol con Balón Dorado
-    'medalla-60':                { diametro: '60 mm', peso: '45 g', material: 'Aleación de zamac', terminacion: 'Dorado, plateado o bronce', cinta: 'Cinta de raso a elección' }, // Medalla 60 mm
-    'medalla-50':                { diametro: '50 mm', peso: '35 g', material: 'Aleación de zamac', terminacion: 'Dorado, plateado o bronce', cinta: 'Cinta de raso a elección' }, // Medalla 50 mm
-    'medalla-40':                { diametro: '40 mm', peso: '25 g', material: 'Aleación de zamac', terminacion: 'Dorado, plateado o bronce', cinta: 'Cinta de raso a elección' }, // Medalla 40 mm
-    'medalla-30':                { diametro: '30 mm', peso: '15 g', material: 'Aleación de zamac', terminacion: 'Dorado, plateado o bronce', cinta: 'Cinta de raso a elección' }, // Medalla 30 mm
-    'copas-golf':                { altura: '25, 32 y 40 cm', base: '10 a 13 cm de lado', peso: '0,6 a 1,4 kg', material: 'Metal cromado y madera', terminacion: 'Cromado espejo' }, // Copas de Golf Cromadas
-    'copas-golf-clasicas':       { altura: '24, 30 y 38 cm', base: '10 a 13 cm de lado', peso: '0,6 a 1,3 kg', material: 'Metal cromado y madera', terminacion: 'Cromado brillante' }, // Copas de Golf Clásicas
-    'trofeo-golf-madera':        { altura: '30 cm', base: '18 x 12 cm', peso: '1,1 kg', material: 'Madera, acero y placa grabada', terminacion: 'Madera natural lustrada' }, // Trofeo de Golf en Madera
-    'trofeos-nauticos':          { altura: '30 a 45 cm', base: '15 x 10 cm', peso: '1 a 2 kg', material: 'Acrílico, acero y madera', terminacion: 'Transparente y acero' }, // Trofeos Náuticos
-    'trofeo-cabeza-caballo':     { altura: '28 cm', base: '14 x 14 cm', peso: '1,6 kg', material: 'Metal y madera', terminacion: 'Bronceado' }, // Trofeo Cabeza de Caballo
-    'trofeos-hipicos':           { altura: '25 a 45 cm', base: '12 a 16 cm de lado', peso: '0,8 a 2,2 kg', material: 'Metal y madera', terminacion: 'Dorado o plateado' }, // Trofeos Hípicos
-    'trofeos-voley':             { altura: '30 a 45 cm', base: '12 a 15 cm de lado', peso: '0,7 a 1,5 kg', material: 'Plástico dorado, metal y madera', terminacion: 'Dorado' }, // Trofeos de Vóley
-    'copas-voley':               { altura: '30 a 50 cm', base: '11 a 14 cm de diámetro', peso: '0,8 a 1,6 kg', material: 'Metal, plástico y base de madera', terminacion: 'Dorado o plateado' }, // Copas de Vóley con Jugador
-    'trofeos-natacion':          { altura: '25 a 40 cm', base: '10 a 14 cm de lado', peso: '0,6 a 1,2 kg', material: 'Plástico dorado y madera', terminacion: 'Dorado' }, // Trofeos de Natación
-    'trofeos-patin':             { altura: '25 a 40 cm', base: '10 a 14 cm de lado', peso: '0,6 a 1,2 kg', material: 'Plástico y madera', terminacion: 'Dorado o plateado' }, // Trofeos de Patín Artístico
-    'trofeo-figura-bronce':      { altura: '24 cm', base: '14 x 10 cm', peso: '2,5 kg', material: 'Bronce fundido y madera', terminacion: 'Bronce natural' }, // Trofeo Figura en Bronce
-    'plaqueta-aluminio':         { altura: '20 cm', ancho: '15 cm', peso: '0,6 kg', material: 'Aluminio impreso y madera', terminacion: 'Impresión a color' }, // Plaqueta en Aluminio
-    'placa-marmol':              { altura: '20 cm', ancho: '30 cm', peso: '3 kg', material: 'Mármol con grabado', terminacion: 'Pulido' }, // Placa en Mármol Grabada
-    'placa-aguila':              { altura: '20 cm', ancho: '30 cm', peso: '1,2 kg', material: 'Aluminio y vidrio, impresión a color', terminacion: 'Marco aluminio natural' }, // Placa con Marco de Aluminio
-    'copa-basquet':              { altura: '40 cm', base: '12 x 12 cm', peso: '1,2 kg', material: 'Metal y madera', terminacion: 'Plateado y dorado' }, // Copa de Básquet
-    'trofeos-basquet':           { altura: '35 a 50 cm', base: '12 x 12 cm', peso: '0,9 a 1,6 kg', material: 'Plástico, metal y madera', terminacion: 'Dorado' }, // Trofeos de Básquet con Columna
-    'copa-rugby-cromada':        { altura: '35 cm', base: '13 x 13 cm', peso: '1,3 kg', material: 'Metal cromado y madera', terminacion: 'Cromado espejo y dorado' }, // Copa de Rugby Cromada
-    'copa-rugby-natural':        { altura: '35 cm', base: '13 x 13 cm', peso: '1,2 kg', material: 'Metal, resina y madera', terminacion: 'Natural y dorado' }, // Copa de Rugby con Pelota Natural
-    'trofeo-acrilico-hipico':    { altura: '28 cm', base: '14 x 6 cm', peso: '0,7 kg', material: 'Acrílico, metal y madera', terminacion: 'Transparente' }, // Trofeo en Acrílico con Figura
-    'trofeo-acrilico-color':     { altura: '30 cm', base: '15 x 7 cm', peso: '0,8 kg', material: 'Acrílico, metal dorado y madera', terminacion: 'Satinado y color' }, // Trofeo en Acrílico a Color
-    'trofeo-acrilico-impreso':   { altura: '25 cm', base: '14 x 6 cm', peso: '0,6 kg', material: 'Acrílico impreso y madera', terminacion: 'Impresión a todo color' }, // Trofeo en Acrílico Impreso
+    'libertadores':              { material: 'Metal', altura: '45 cm', base: '14 cm' }, // Copa Libertadores Réplica
+    'sudamericana':              { material: 'Metal', altura: '42 cm', base: '15 cm' }, // Copa Sudamericana
+    'copa-argentina':            { material: 'Metal', altura: '50 cm', base: '16 cm' }, // Copa Argentina Réplica
+    'copa-argentina-ca':         { material: 'Metal', altura: '48 cm', base: '15 cm' }, // Copa Argentina (Edición Moderna)
+    'supercopa-argentina':       { material: 'Metal', altura: '40 cm', base: '14 cm' }, // Supercopa Argentina
+    'supercopa-internacional':   { material: 'Metal', altura: '38 cm', base: '13 cm' }, // Supercopa Internacional
+    'liga-profesional':          { material: 'Metal', altura: '44 cm', base: '16 cm' }, // Copa De La Liga Profesional
+    'conmebol':                  { material: 'Metal', altura: '40 cm', base: '14 cm' }, // Copa Conmebol
+    'campeon-liga':              { material: 'Metal', altura: '46 cm', base: '15 cm' }, // Trofeo Campeón de Liga (LPF)
+    'copa-maradona':             { material: 'Metal', altura: '42 cm', base: '15 cm' }, // Copa Diego Armando Maradona
+    'suruga-bank':               { material: 'Metal', altura: '38 cm', base: '14 cm' }, // Copa Suruga Bank
+    'intercontinental':          { material: 'Metal', altura: '40 cm', base: '14 cm' }, // Copa Intercontinental
+    'copa-del-rey':              { material: 'Metal', altura: '50 cm', base: '17 cm' }, // Copa del Rey Réplica
+    'trofeo-futbol-columnas':    { material: 'Metal', altura: '55 cm', base: '20 cm' }, // Trofeo de Fútbol con Columnas
+    'trofeo-futbol-jugador':     { material: 'Metal', altura: '42 cm', base: '11 cm' }, // Trofeo de Fútbol con Jugador
+    'trofeo-futbol-balon':       { material: 'Metal', altura: '48 cm', base: '18 cm' }, // Trofeo de Fútbol con Balón Dorado
+    'medalla-60':                { material: 'Metal', diametro: '60 mm' }, // Medalla 60 mm
+    'medalla-50':                { material: 'Metal', diametro: '50 mm' }, // Medalla 50 mm
+    'medalla-40':                { material: 'Metal', diametro: '40 mm' }, // Medalla 40 mm
+    'medalla-30':                { material: 'Metal', diametro: '30 mm' }, // Medalla 30 mm
+    'copas-golf':                { material: 'Metal', altura: '25, 32 y 40 cm', base: '10 a 13 cm' }, // Copas de Golf Cromadas
+    'copas-golf-clasicas':       { material: 'Metal', altura: '24, 30 y 38 cm', base: '10 a 13 cm' }, // Copas de Golf Clásicas
+    'trofeo-golf-madera':        { material: 'Metal', altura: '30 cm', base: '18 cm' }, // Trofeo de Golf en Madera
+    'trofeos-nauticos':          { material: 'Metal', altura: '30 a 45 cm', base: '15 cm' }, // Trofeos Náuticos
+    'trofeo-cabeza-caballo':     { material: 'Metal', altura: '28 cm', base: '14 cm' }, // Trofeo Cabeza de Caballo
+    'trofeos-hipicos':           { material: 'Metal', altura: '25 a 45 cm', base: '12 a 16 cm' }, // Trofeos Hípicos
+    'trofeos-voley':             { material: 'Metal', altura: '30 a 45 cm', base: '12 a 15 cm' }, // Trofeos de Vóley
+    'copas-voley':               { material: 'Metal', altura: '30 a 50 cm', base: '11 a 14 cm' }, // Copas de Vóley con Jugador
+    'trofeos-natacion':          { material: 'Metal', altura: '25 a 40 cm', base: '10 a 14 cm' }, // Trofeos de Natación
+    'trofeos-patin':             { material: 'Metal', altura: '25 a 40 cm', base: '10 a 14 cm' }, // Trofeos de Patín Artístico
+    'trofeo-figura-bronce':      { material: 'Metal', altura: '24 cm', base: '14 cm' }, // Trofeo Figura en Bronce
+    'plaqueta-aluminio':         { material: 'Metal', altura: '20 cm', ancho: '15 cm' }, // Plaqueta en Aluminio
+    'placa-marmol':              { material: 'Mármol', altura: '20 cm', ancho: '30 cm' }, // Placa en Mármol Grabada
+    'placa-aguila':              { material: 'Metal', altura: '20 cm', ancho: '30 cm' }, // Placa con Marco de Aluminio
+    'copa-basquet':              { material: 'Metal', altura: '40 cm', base: '12 cm' }, // Copa de Básquet
+    'trofeos-basquet':           { material: 'Metal', altura: '35 a 50 cm', base: '12 cm' }, // Trofeos de Básquet con Columna
+    'copa-rugby-cromada':        { material: 'Metal', altura: '35 cm', base: '13 cm' }, // Copa de Rugby Cromada
+    'copa-rugby-natural':        { material: 'Metal', altura: '35 cm', base: '13 cm' }, // Copa de Rugby con Pelota Natural
+    'trofeo-acrilico-hipico':    { material: 'Metal', altura: '28 cm', base: '14 cm' }, // Trofeo en Acrílico con Figura
+    'trofeo-acrilico-color':     { material: 'Metal', altura: '30 cm', base: '15 cm' }, // Trofeo en Acrílico a Color
+    'trofeo-acrilico-impreso':   { material: 'Metal', altura: '25 cm', base: '14 cm' }, // Trofeo en Acrílico Impreso
   };
   // ⚠ Los datos de arriba son DE EJEMPLO, para ver el diseño. Reemplazalos por los reales
   //   y después cambiá esta línea a false para quitar el aviso "Datos de ejemplo".
   // Fichas de ejemplo de las disciplinas (rangos) y de las piezas corporativas
   const DISCIPLINE_SPECS = {
-    futbol:        { altura: '30 a 55 cm', peso: '0,9 a 2,4 kg', material: 'Metal, plástico y madera', terminacion: 'Dorado' },
-    medallas:      { diametro: '30 a 60 mm', peso: '15 a 45 g', material: 'Aleación de zamac', terminacion: 'Dorado, plateado o bronce' },
-    golf:          { altura: '24 a 40 cm', peso: '0,6 a 1,4 kg', material: 'Metal cromado y madera', terminacion: 'Cromado' },
-    rugby:         { altura: '35 cm', peso: '1,2 a 1,3 kg', material: 'Metal, resina y madera', terminacion: 'Cromado y dorado' },
-    nautica:       { altura: '30 a 45 cm', peso: '1 a 2 kg', material: 'Acrílico, acero y madera', terminacion: 'Transparente y acero' },
-    hipicos:       { altura: '25 a 45 cm', peso: '0,8 a 2,2 kg', material: 'Metal y madera', terminacion: 'Dorado o plateado' },
-    basquet:       { altura: '35 a 50 cm', peso: '0,9 a 1,6 kg', material: 'Plástico, metal y madera', terminacion: 'Dorado' },
-    voley:         { altura: '30 a 50 cm', peso: '0,7 a 1,6 kg', material: 'Metal, plástico y madera', terminacion: 'Dorado o plateado' },
-    tenis:         { altura: '25 a 40 cm', peso: '0,6 a 1,3 kg', material: 'Metal y madera', terminacion: 'Dorado o plateado' },
-    natacion:      { altura: '25 a 40 cm', peso: '0,6 a 1,2 kg', material: 'Plástico dorado y madera', terminacion: 'Dorado' },
-    patin:         { altura: '25 a 40 cm', peso: '0,6 a 1,2 kg', material: 'Plástico y madera', terminacion: 'Dorado o plateado' },
-    institucional: { altura: '20 a 30 cm', peso: '0,6 a 3 kg', material: 'Aluminio, bronce, mármol y madera', terminacion: 'Según el modelo' },
+    futbol:        { material: 'Metal', altura: '30 a 55 cm', base: '11 a 20 cm' },
+    medallas:      { material: 'Metal', diametro: '30 a 60 mm' },
+    golf:          { material: 'Metal', altura: '24 a 40 cm', base: '10 a 18 cm' },
+    rugby:         { material: 'Metal', altura: '35 cm', base: '13 cm' },
+    nautica:       { material: 'Metal', altura: '30 a 45 cm', base: '10 a 15 cm' },
+    hipicos:       { material: 'Metal', altura: '25 a 45 cm', base: '12 a 16 cm' },
+    basquet:       { material: 'Metal', altura: '35 a 50 cm', base: '12 cm' },
+    voley:         { material: 'Metal', altura: '30 a 50 cm', base: '11 a 15 cm' },
+    tenis:         { material: 'Metal', altura: '25 a 40 cm', base: '10 a 14 cm' },
+    natacion:      { material: 'Metal', altura: '25 a 40 cm', base: '10 a 14 cm' },
+    patin:         { material: 'Metal', altura: '25 a 40 cm', base: '10 a 14 cm' },
+    institucional: { material: 'Metal', altura: '20 a 30 cm' },
   };
   const SHOWCASE_SPECS = {
-    'corporativo-cocacola-1': { altura: '45 cm', peso: '3,5 kg', material: 'Metal cromado y esmalte', terminacion: 'Cromado y rojo' },
-    'corporativo-cocacola-2': { altura: '38 cm', peso: '2,8 kg', material: 'Acero pulido y acrílico', terminacion: 'Pulido' },
-    'corporativo-cocacola-3': { altura: '42 cm', peso: '2,2 kg', material: 'Metal con baño dorado', terminacion: 'Dorado brillante' },
+    'corporativo-cocacola-1': { material: 'Metal', altura: '45 cm', base: '16 cm' },
+    'corporativo-cocacola-2': { material: 'Metal', altura: '38 cm', base: '14 cm' },
+    'corporativo-cocacola-3': { material: 'Metal', altura: '42 cm', base: '13 cm' },
   };
   const showcaseKey = src => (String(src).match(/corporativo-cocacola-\d/) || [''])[0];
   const SPECS_DEMO = true;
-  const SPEC_LABELS = { altura: 'Altura', ancho: 'Ancho', diametro: 'Diámetro', base: 'Base', peso: 'Peso', material: 'Material', terminacion: 'Terminación', cinta: 'Cinta' };
+  const SPEC_LABELS = { altura: 'Altura', ancho: 'Ancho', diametro: 'Diámetro', base: 'Diámetro de base', peso: 'Peso', material: 'Material', terminacion: 'Terminación', cinta: 'Cinta' };
   const specsOf = id => Object.entries(SPECS[id] || {}).filter(([, v]) => String(v).trim());
 
   const CATEGORY_LABEL = { nacional: 'Copa nacional', internacional: 'Copa internacional', acrilico: 'Acrílico', nautico: 'Náutico', futbol: 'Fútbol', medallas: 'Medalla', plaquetas: 'Institucional', basquet: 'Básquet', rugby: 'Rugby', golf: 'Golf', hipicos: 'Hípico', voley: 'Vóley', natacion: 'Natación', patin: 'Patín' };
@@ -320,7 +320,7 @@
       <article class="card" style="--i:${i}" data-id="${p.id}">
         <button class="card__media" data-view="${p.id}" aria-label="Ver ${p.name} en grande" style="--bg: url('${p.thumb}')">
           ${media(p)}
-          ${(() => { const sp = SPECS[p.id] || {}; const bits = [sp.altura && `Altura ${sp.altura}`, sp.diametro && `Ø ${sp.diametro}`, sp.peso && `Peso ${sp.peso}`].filter(Boolean);
+          ${(() => { const sp = SPECS[p.id] || {}; const bits = [sp.material, sp.altura && `Altura ${sp.altura}`, sp.base && `Ø base ${sp.base}`, sp.diametro && `Ø ${sp.diametro}`].filter(Boolean);
             return bits.length ? `<span class="card__ficha" aria-hidden="true">${bits.map(b => `<span>${b}</span>`).join('')}</span>` : ''; })()}
           ${p.tags.length ? `<div class="tags">${p.tags.map(t => `<span class="tag ${TAG_CLASS[t] || ''}">${t}</span>`).join('')}</div>` : ''}
           <span class="card__zoom" aria-hidden="true">
@@ -663,7 +663,7 @@
   document.querySelectorAll('.showcase__card[data-showcase]').forEach(card => {
     const sp = SHOWCASE_SPECS[showcaseKey(card.dataset.img)]; const media = card.querySelector('.showcase__media');
     if (!sp || !media) return;
-    const bits = [sp.altura && `Altura ${sp.altura}`, sp.peso && `Peso ${sp.peso}`].filter(Boolean);
+    const bits = [sp.material, sp.altura && `Altura ${sp.altura}`, sp.base && `Ø base ${sp.base}`].filter(Boolean);
     media.insertAdjacentHTML('beforeend', `<span class="card__ficha" aria-hidden="true">${bits.map(b => `<span>${b}</span>`).join('')}</span>`);
   });
 
