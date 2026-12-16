@@ -77,6 +77,8 @@
       desc: 'Plaqueta de aluminio impresa a color con logos y texto a medida, sobre base de madera. Se entrega en estuche.' },
     { id: 'placa-marmol', orden: 106, name: 'Placa en Mármol Grabada', category: 'plaquetas', img: 'img/disciplinas/institucional-marmol.jpg', thumb: 'img/disciplinas/institucional-marmol-mini.jpg', tags: [],
       desc: 'Placa conmemorativa en mármol con grabado de textos, nombres y logo, para aniversarios e inauguraciones.' },
+    { id: 'placa-aguila', orden: 107, name: 'Placa con Marco de Aluminio', category: 'plaquetas', img: 'img/disciplinas/institucional-aguila.jpg', thumb: 'img/disciplinas/institucional-aguila-mini.jpg', tags: [],
+      desc: 'Placa con marco de aluminio, imagen a todo color y logo grabado, para premios y reconocimientos de empresas e instituciones.' },
     { id: 'copa-basquet', orden: 110, name: 'Copa de Básquet', category: 'basquet', img: 'img/disciplinas/basquet.jpg', thumb: 'img/disciplinas/basquet-mini.jpg', tags: [],
       desc: 'Copa plateada con aro, tablero y pelota en terminación dorada, sobre base de madera con placa grabada.' },
     { id: 'trofeos-basquet', orden: 111, name: 'Trofeos de Básquet con Columna', category: 'basquet', img: 'img/disciplinas/basquet-2.jpg', thumb: 'img/disciplinas/basquet-2-mini.jpg', tags: [],
