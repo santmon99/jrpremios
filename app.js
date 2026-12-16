@@ -524,7 +524,11 @@
 
     // Varias fotos: miniaturas para pasar de una a otra
     const imgs = p.images && p.images.length > 1 ? p.images : null;
-    el.vThumbs.hidden = !imgs;
+    // En las disciplinas no se muestran miniaturas: las fotos pasan solas
+    const auto = !!(imgs && p.showcase);
+    el.vThumbs.hidden = !imgs || auto;
+    stopAutoPlay();
+    if (auto) startAutoPlay(imgs);
     el.vThumbs.innerHTML = imgs ? imgs.map((src, i) =>
       `<button type="button" class="vitrina__thumb${i === 0 ? ' is-active' : ''}" data-src="${src}" aria-label="Ver foto ${i + 1} de ${imgs.length}"><img src="${src}" alt=""></button>`).join('') : '';
 
@@ -534,6 +538,20 @@
     toggleCartBar();
     hideToast();
     setTimeout(() => $('.vitrina__close').focus({ preventScroll: true }), 80);
+  }
+
+  // Pasa solo a la foto siguiente cada pocos segundos (se pausa mientras la foto está ampliada)
+  let autoTimer = null;
+  function stopAutoPlay() { clearInterval(autoTimer); autoTimer = null; }
+  function startAutoPlay(imgs) {
+    imgs.forEach(src => { new Image().src = src; }); // precarga para que el cambio sea instantáneo
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    autoTimer = setInterval(() => {
+      if (zoom > 1 || document.hidden) return;
+      i = (i + 1) % imgs.length;
+      loadStageImage(imgs[i]);
+    }, 4000);
   }
 
   // Color promedio del borde superior de una foto (para rellenar sin cortes)
@@ -566,6 +584,7 @@
   }
 
   function closeVitrina(restoreFocus = true) {
+    stopAutoPlay();
     el.vitrina.classList.remove('is-open');
     el.vitrina.setAttribute('aria-hidden', 'true');
     unlockScroll();
