@@ -1455,3 +1455,12 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 /* v19 — Ficha un poco más hacia el centro, más cerca del trofeo */
 .vitrina__ficha { top: 7%; left: 7%; }
 @media (max-width: 700px) { .vitrina__ficha { top: 5%; left: 6%; } }
+
+/* v20 — Ficha en letra negra (las fotos tienen fondo claro) */
+.vitrina__ficha { color: #111; text-shadow: 0 0 3px rgba(255, 255, 255, .85), 0 0 8px rgba(255, 255, 255, .6); }
+.vitrina__ficha dt { color: #5c4a10; }
+.vitrina__ficha dd { color: #111; font-weight: 700; }
+.vitrina__ficha::after { color: #333; opacity: .8; }
+.card__ficha span { color: #111; font-weight: 700; text-shadow: 0 0 3px rgba(255, 255, 255, .85), 0 0 8px rgba(255, 255, 255, .6); }
+.card__ficha span { text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 9px rgba(255, 255, 255, .8); }
+.showcase__media .card__ficha span { color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, .95), 0 1px 3px rgba(0, 0, 0, .9), 0 0 8px rgba(0, 0, 0, .7); }
