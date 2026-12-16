@@ -1400,3 +1400,12 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 /* v40 — Correo en el footer */
 .footer__mail { color: var(--text); font-weight: 600; overflow-wrap: anywhere; transition: color .25s; }
 .footer__mail:hover { color: var(--gold-light); }
+
+/* v15 — Frase "Creadores de un estilo" en cursiva elegante */
+.hero__brandtext span, .brand__text small {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 600;
+  text-transform: none; letter-spacing: .04em;
+}
+.hero__brandtext span { font-size: clamp(1.05rem, 4.2vw, 1.5rem); color: var(--gold-light); }
+.header .brand__text small, .brand__text small { font-size: 1rem; letter-spacing: .03em; }
+@media (max-width: 359px) { .hero__brandtext span { letter-spacing: .02em; } }
