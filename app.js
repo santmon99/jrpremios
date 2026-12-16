@@ -212,7 +212,7 @@
     vitrina: $('#vitrina'), vStage: $('#vitrinaStage'), vImg: $('#vitrinaImg'), vTitle: $('#vitrinaTitle'),
     vCat: $('#vitrinaCat'), vTags: $('#vitrinaTags'), vDesc: $('#vitrinaDesc'), vAdd: $('#vitrinaAdd'),
     vZoom: $('#vitrinaZoomLevel'), vHint: $('#vitrinaHint'),
-    vSpecs: $('#vitrinaSpecs'), vQuote: $('#vitrinaQuote'), vThumbs: $('#vitrinaThumbs'), vCraft: $('#vitrinaCraft'), showcase: $('#showcaseGrid'),
+    vSpecs: $('#vitrinaSpecs'), vQuote: $('#vitrinaQuote'), vThumbs: $('#vitrinaThumbs'), vFicha: $('#vitrinaFicha'), vCraft: $('#vitrinaCraft'), showcase: $('#showcaseGrid'),
   };
 
   /* =========================================================
@@ -299,6 +299,8 @@
       <article class="card" style="--i:${i}" data-id="${p.id}">
         <button class="card__media" data-view="${p.id}" aria-label="Ver ${p.name} en grande" style="--bg: url('${p.thumb}')">
           ${media(p)}
+          ${(() => { const sp = SPECS[p.id] || {}; const bits = [sp.altura && `Altura ${sp.altura}`, sp.diametro && `Ø ${sp.diametro}`, sp.peso && `Peso ${sp.peso}`].filter(Boolean);
+            return bits.length ? `<span class="card__ficha" aria-hidden="true">${bits.map(b => `<span>${b}</span>`).join('')}</span>` : ''; })()}
           ${p.tags.length ? `<div class="tags">${p.tags.map(t => `<span class="tag ${TAG_CLASS[t] || ''}">${t}</span>`).join('')}</div>` : ''}
           <span class="card__zoom" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg>
@@ -308,8 +310,6 @@
         <div class="card__body">
           <span class="card__cat">${CATEGORY_LABEL[p.category]}</span>
           <h3 class="card__title"><button data-view="${p.id}">${p.name}</button></h3>
-          ${(() => { const sp = SPECS[p.id] || {}; const bits = [sp.altura && `Altura ${sp.altura}`, sp.diametro && `Ø ${sp.diametro}`, sp.peso].filter(Boolean);
-            return bits.length ? `<p class="card__specs">${bits.join(' · ')}</p>` : ''; })()}
           <button class="add-btn" data-add="${p.id}" aria-label="Agregar ${p.name} a mi consulta">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             <span>Agregar</span>
@@ -539,6 +539,9 @@
     const specs = p.specs || [];
     el.vSpecs.innerHTML = specs.map(([k, v]) => `<div><dt>${SPEC_LABELS[k] || k}</dt><dd>${v}</dd></div>`).join('');
     el.vSpecs.hidden = !specs.length;
+    // La misma ficha, sobre la foto
+    el.vFicha.innerHTML = specs.map(([k, v]) => `<div data-k="${k}"><dt>${SPEC_LABELS[k] || k}</dt><dd>${v}</dd></div>`).join('');
+    el.vFicha.hidden = !specs.length;
     if (SPECS_DEMO && specs.length) el.vSpecs.insertAdjacentHTML('beforeend', '<p class="vitrina__specs-note">Datos de ejemplo · a confirmar</p>');
     el.vTags.innerHTML = p.tags;
     el.vAdd.hidden = p.showcase;
@@ -664,6 +667,7 @@
   /* ---------- Zoom: tocar/clic para acercar, mover para recorrer ---------- */
   function setZoom(z, x, y) {
     zoom = z;
+    el.vStage.classList.toggle('is-zoomed', z > 1); // con la foto ampliada se oculta la ficha
     el.vStage.classList.toggle('is-zoomed', z > 1);
     el.vImg.style.setProperty('--z', z);
     if (z === 1) { el.vImg.style.setProperty('--px', '50%'); el.vImg.style.setProperty('--py', '50%'); }
