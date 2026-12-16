@@ -169,6 +169,27 @@
   };
   // ⚠ Los datos de arriba son DE EJEMPLO, para ver el diseño. Reemplazalos por los reales
   //   y después cambiá esta línea a false para quitar el aviso "Datos de ejemplo".
+  // Fichas de ejemplo de las disciplinas (rangos) y de las piezas corporativas
+  const DISCIPLINE_SPECS = {
+    futbol:        { altura: '30 a 55 cm', peso: '0,9 a 2,4 kg', material: 'Metal, plástico y madera', terminacion: 'Dorado' },
+    medallas:      { diametro: '30 a 60 mm', peso: '15 a 45 g', material: 'Aleación de zamac', terminacion: 'Dorado, plateado o bronce' },
+    golf:          { altura: '24 a 40 cm', peso: '0,6 a 1,4 kg', material: 'Metal cromado y madera', terminacion: 'Cromado' },
+    rugby:         { altura: '35 cm', peso: '1,2 a 1,3 kg', material: 'Metal, resina y madera', terminacion: 'Cromado y dorado' },
+    nautica:       { altura: '30 a 45 cm', peso: '1 a 2 kg', material: 'Acrílico, acero y madera', terminacion: 'Transparente y acero' },
+    hipicos:       { altura: '25 a 45 cm', peso: '0,8 a 2,2 kg', material: 'Metal y madera', terminacion: 'Dorado o plateado' },
+    basquet:       { altura: '35 a 50 cm', peso: '0,9 a 1,6 kg', material: 'Plástico, metal y madera', terminacion: 'Dorado' },
+    voley:         { altura: '30 a 50 cm', peso: '0,7 a 1,6 kg', material: 'Metal, plástico y madera', terminacion: 'Dorado o plateado' },
+    tenis:         { altura: '25 a 40 cm', peso: '0,6 a 1,3 kg', material: 'Metal y madera', terminacion: 'Dorado o plateado' },
+    natacion:      { altura: '25 a 40 cm', peso: '0,6 a 1,2 kg', material: 'Plástico dorado y madera', terminacion: 'Dorado' },
+    patin:         { altura: '25 a 40 cm', peso: '0,6 a 1,2 kg', material: 'Plástico y madera', terminacion: 'Dorado o plateado' },
+    institucional: { altura: '20 a 30 cm', peso: '0,6 a 3 kg', material: 'Aluminio, bronce, mármol y madera', terminacion: 'Según el modelo' },
+  };
+  const SHOWCASE_SPECS = {
+    'corporativo-cocacola-1': { altura: '45 cm', peso: '3,5 kg', material: 'Metal cromado y esmalte', terminacion: 'Cromado y rojo' },
+    'corporativo-cocacola-2': { altura: '38 cm', peso: '2,8 kg', material: 'Acero pulido y acrílico', terminacion: 'Pulido' },
+    'corporativo-cocacola-3': { altura: '42 cm', peso: '2,2 kg', material: 'Metal con baño dorado', terminacion: 'Dorado brillante' },
+  };
+  const showcaseKey = src => (String(src).match(/corporativo-cocacola-\d/) || [''])[0];
   const SPECS_DEMO = true;
   const SPEC_LABELS = { altura: 'Altura', ancho: 'Ancho', diametro: 'Diámetro', base: 'Base', peso: 'Peso', material: 'Material', terminacion: 'Terminación', cinta: 'Cinta' };
   const specsOf = id => Object.entries(SPECS[id] || {}).filter(([, v]) => String(v).trim());
@@ -514,7 +535,8 @@
   function openShowcase(card) {
     vProduct = null;
     showInVitrina({ img: card.dataset.img, name: card.dataset.title, desc: card.dataset.desc,
-      cat: 'Diseño corporativo exclusivo', tags: '', showcase: true });
+      cat: 'Diseño corporativo exclusivo', tags: '', showcase: true,
+      specs: Object.entries(SHOWCASE_SPECS[showcaseKey(card.dataset.img)] || {}) });
   }
 
   // Otras disciplinas: ejemplo de trofeo + consulta por WhatsApp para ese rubro
@@ -526,7 +548,7 @@
       tags: d.demo ? '<span class="tag tag--replica">Ilustración de ejemplo</span>' : '', showcase: true,
       quoteHref: `https://wa.me/${WHATSAPP_ORDER}?text=${msg}`, quoteLabel: d.quote || `Consultar por trofeos de ${d.name.toLowerCase()}`,
       craft: 'Fabricamos trofeos, plaquetas y medallas a medida en aluminio fundido, bronce, acrílico y madera.',
-      illustration: !!d.demo });
+      illustration: !!d.demo, specs: Object.entries(DISCIPLINE_SPECS[d.discipline] || {}) });
   }
 
   function showInVitrina(p) {
@@ -637,6 +659,13 @@
       if (btn) openDiscipline(btn);
     });
   }
+
+  document.querySelectorAll('.showcase__card[data-showcase]').forEach(card => {
+    const sp = SHOWCASE_SPECS[showcaseKey(card.dataset.img)]; const media = card.querySelector('.showcase__media');
+    if (!sp || !media) return;
+    const bits = [sp.altura && `Altura ${sp.altura}`, sp.peso && `Peso ${sp.peso}`].filter(Boolean);
+    media.insertAdjacentHTML('beforeend', `<span class="card__ficha" aria-hidden="true">${bits.map(b => `<span>${b}</span>`).join('')}</span>`);
+  });
 
   if (el.showcase) {
     el.showcase.addEventListener('click', e => {
