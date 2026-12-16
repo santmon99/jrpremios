@@ -1469,3 +1469,9 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 .vitrina__ficha, .vitrina__ficha dt, .vitrina__ficha dd, .vitrina__ficha::after,
 .card__ficha span, .showcase__media .card__ficha span { color: #000; text-shadow: none; }
 .vitrina__ficha::after { opacity: 1; }
+
+/* v22 — Ficha al pie de la foto (sobre los botones de zoom) */
+.vitrina__ficha { top: auto; bottom: 4.4rem; left: 7%; }
+@media (max-width: 700px) { .vitrina__ficha { top: auto; bottom: 4.2rem; left: 6%; max-width: 50%; } }
+.vitrina__ficha { max-width: 34%; left: 5%; }
+@media (max-width: 700px) { .vitrina__ficha { bottom: 5.4rem; max-width: 46%; left: 5%; } }
