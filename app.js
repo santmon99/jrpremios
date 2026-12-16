@@ -537,12 +537,11 @@
     el.vTitle.textContent = p.name;
     el.vDesc.textContent = p.desc;
     const specs = p.specs || [];
-    el.vSpecs.innerHTML = specs.map(([k, v]) => `<div><dt>${SPEC_LABELS[k] || k}</dt><dd>${v}</dd></div>`).join('');
-    el.vSpecs.hidden = !specs.length;
+    el.vSpecs.innerHTML = '';
+    el.vSpecs.hidden = true; // la ficha ya no va en el panel derecho: solo sobre la foto
     // La misma ficha, sobre la foto
     el.vFicha.innerHTML = specs.map(([k, v]) => `<div data-k="${k}"><dt>${SPEC_LABELS[k] || k}</dt><dd>${v}</dd></div>`).join('');
     el.vFicha.hidden = !specs.length;
-    if (SPECS_DEMO && specs.length) el.vSpecs.insertAdjacentHTML('beforeend', '<p class="vitrina__specs-note">Datos de ejemplo · a confirmar</p>');
     el.vTags.innerHTML = p.tags;
     el.vAdd.hidden = p.showcase;
     el.vQuote.hidden = !p.showcase;
