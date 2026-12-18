@@ -45,6 +45,10 @@
       desc: 'Trofeo de fútbol con figura de jugador y esfera, ideal para ligas y torneos, con placa grabada.' },
     { id: 'trofeo-futbol-balon', orden: 22, name: 'Trofeo de Fútbol con Balón Dorado', category: 'futbol', img: 'img/disciplinas/futbol-3.jpg', thumb: 'img/disciplinas/futbol-3-mini.jpg', tags: [],
       desc: 'Trofeo de fútbol con figura de jugador en chilena sobre balón dorado, estructura metálica y base de madera, con medallón a elección.' },
+    { id: 'trofeo-futbol-esfera-plateado', orden: 23, name: 'Trofeo de Fútbol con Esfera Plateado', category: 'futbol', img: 'img/disciplinas/futbol-4.jpg', thumb: 'img/disciplinas/futbol-4-mini.jpg', tags: [],
+      desc: 'Trofeo plateado espejo con esfera sostenida por cuatro columnas curvas, sobre base de madera y metal con placa grabada a medida.' },
+    { id: 'copa-futbol-pelota-dorada', orden: 24, name: 'Copa de Fútbol con Pelota Dorada', category: 'futbol', img: 'img/disciplinas/futbol-5.jpg', thumb: 'img/disciplinas/futbol-5-mini.jpg', tags: [],
+      desc: 'Copa dorada con pelota de fútbol en la tapa, sobre base de madera, disponible en tres tamaños. Ideal para ligas y torneos, con placa grabada.' },
     { id: 'medalla-60', orden: 30, name: 'Medalla 60 mm', category: 'medallas', img: 'img/disciplinas/medallas-60.jpg', thumb: 'img/disciplinas/medallas-60-mini.jpg', tags: [],
       desc: 'Medalla de 60 mm de diámetro con impresión a todo color del escudo, logo o diseño del torneo. También en terminación lisa para grabar.' },
     { id: 'medalla-50', orden: 31, name: 'Medalla 50 mm', category: 'medallas', img: 'img/disciplinas/medallas-50.jpg', thumb: 'img/disciplinas/medallas-50-mini.jpg', tags: [],
@@ -141,6 +145,8 @@
     'trofeo-futbol-columnas':    { material: 'Metal', altura: '55 cm', base: '20 cm' }, // Trofeo de Fútbol con Columnas
     'trofeo-futbol-jugador':     { material: 'Metal', altura: '42 cm', base: '11 cm' }, // Trofeo de Fútbol con Jugador
     'trofeo-futbol-balon':       { material: 'Metal', altura: '48 cm', base: '18 cm' }, // Trofeo de Fútbol con Balón Dorado
+    'trofeo-futbol-esfera-plateado': { material: 'Metal' }, // Trofeo de Fútbol con Esfera Plateado
+    'copa-futbol-pelota-dorada':  { material: 'Metal' }, // Copa de Fútbol con Pelota Dorada
     'medalla-60':                { material: 'Metal', diametro: '60 mm' }, // Medalla 60 mm
     'medalla-50':                { material: 'Metal', diametro: '50 mm' }, // Medalla 50 mm
     'medalla-40':                { material: 'Metal', diametro: '40 mm' }, // Medalla 40 mm
