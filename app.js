@@ -57,10 +57,8 @@
       desc: 'Medalla de 40 mm de diámetro con impresión a todo color del escudo, logo o diseño del torneo. También en terminación lisa para grabar.' },
     { id: 'medalla-30', orden: 33, name: 'Medalla 30 mm', category: 'medallas', img: 'img/disciplinas/medallas-30.jpg', thumb: 'img/disciplinas/medallas-30-mini.jpg', tags: [],
       desc: 'Medalla de 30 mm de diámetro con impresión a todo color del escudo, logo o diseño del torneo. También en terminación lisa para grabar.' },
-    { id: 'copas-golf', orden: 40, name: 'Copas de Golf Cromadas', category: 'golf', img: 'img/disciplinas/golf.jpg', thumb: 'img/disciplinas/golf-mini.jpg', tags: [],
-      desc: 'Copas en metal cromado terminación espejo sobre base de madera, en tres tamaños para premiar cada posición del torneo.' },
-    { id: 'copas-golf-clasicas', orden: 41, name: 'Copas de Golf Clásicas', category: 'golf', img: 'img/disciplinas/golf-2.jpg', thumb: 'img/disciplinas/golf-2-mini.jpg', tags: [],
-      desc: 'Copas clásicas en metal cromado sobre base de madera, en tres tamaños, con placa grabada.' },
+    { id: 'copas-golf', orden: 40, name: 'Copas de Golf Cromadas', category: 'golf', img: 'img/disciplinas/golf-copas.jpg', thumb: 'img/disciplinas/golf-copas-mini.jpg', tags: [],
+      desc: 'Copas en metal cromado terminación espejo sobre base de madera, en dos modelos y tres tamaños cada uno para premiar cada posición del torneo, con placa grabada.' },
     { id: 'trofeo-golf-madera', orden: 42, name: 'Trofeo de Golf en Madera', category: 'golf', img: 'img/disciplinas/golf-3.jpg', thumb: 'img/disciplinas/golf-3-mini.jpg', tags: [],
       desc: 'Trofeo en madera con figura de golfista y bolsa de palos en acero, texto del torneo impreso y placa con el puesto y la categoría.' },
     { id: 'trofeos-nauticos', orden: 50, name: 'Trofeos Náuticos', category: 'nautico', img: 'img/disciplinas/nautica.jpg', thumb: 'img/disciplinas/nautica-mini.jpg', tags: [],
@@ -151,8 +149,7 @@
     'medalla-50':                { material: 'Metal', diametro: '50 mm' }, // Medalla 50 mm
     'medalla-40':                { material: 'Metal', diametro: '40 mm' }, // Medalla 40 mm
     'medalla-30':                { material: 'Metal', diametro: '30 mm' }, // Medalla 30 mm
-    'copas-golf':                { material: 'Metal', altura: '25, 32 y 40 cm', base: '10 a 13 cm' }, // Copas de Golf Cromadas
-    'copas-golf-clasicas':       { material: 'Metal', altura: '24, 30 y 38 cm', base: '10 a 13 cm' }, // Copas de Golf Clásicas
+    'copas-golf':                { material: 'Metal', altura: '24 a 40 cm', base: '10 a 13 cm' }, // Copas de Golf Cromadas
     'trofeo-golf-madera':        { material: 'Metal', altura: '30 cm', base: '18 cm' }, // Trofeo de Golf en Madera
     'trofeos-nauticos':          { material: 'Metal', altura: '30 a 45 cm', base: '15 cm' }, // Trofeos Náuticos
     'trofeo-cabeza-caballo':     { material: 'Metal', altura: '28 cm', base: '14 cm' }, // Trofeo Cabeza de Caballo
