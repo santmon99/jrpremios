@@ -1479,3 +1479,35 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
 /* v23 — Ficha: Metal, Altura y Diámetro de base (tres líneas, en negro) */
 .vitrina__ficha div[data-k="base"], .vitrina__ficha div[data-k="material"], .vitrina__ficha div[data-k="ancho"] { display: block; }
 @media (max-width: 700px) { .vitrina__ficha div[data-k="base"], .vitrina__ficha div[data-k="material"], .vitrina__ficha div[data-k="ancho"] { display: block; } .vitrina__ficha { max-width: 52%; } }
+
+/* v24 — Ficha en una franja propia, debajo del trofeo (la foto se achica para dejarle lugar),
+   con un fondo claro de baja opacidad */
+.card__media .card__ficha { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: .1rem .6rem;
+  left: 50%; right: auto; bottom: .45rem; transform: translateX(-50%); width: max-content; max-width: calc(100% - .9rem);
+  padding: .2rem .65rem; border-radius: 999px; background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); border: 1px solid rgba(0, 0, 0, .12); }
+.card__media .card__ficha span { white-space: nowrap; font-size: .62rem; line-height: 1.35; }
+.card__media:has(.card__ficha) img { top: .7rem; bottom: 2.35rem; height: auto; max-height: calc(100% - 3.05rem); }
+.showcase__media:has(.card__ficha) img { padding-bottom: 2.2rem; box-sizing: border-box; object-fit: contain; }
+
+.vitrina__ficha { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .1rem .7rem;
+  top: auto; bottom: 3.6rem; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - 1.4rem);
+  padding: .28rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); border: 1px solid rgba(0, 0, 0, .12); }
+.vitrina__ficha[hidden] { display: none; }
+.vitrina__ficha div { white-space: nowrap; }
+.vitrina__ficha::after { margin: 0; padding: 0 0 0 .7rem; border-left: 1px solid rgba(0, 0, 0, .25); font-size: .5rem; }
+.vitrina__stage:has(.vitrina__ficha:not([hidden])):not(.is-zoomed) #vitrinaImg { top: 0; bottom: 5.4rem; height: auto; max-height: calc(100% - 5.4rem); }
+@media (max-width: 700px) {
+  .vitrina__ficha { bottom: 3.5rem; left: 50%; max-width: calc(100% - 1rem); gap: .05rem .55rem; padding: .25rem .65rem; }
+  .vitrina__ficha::after { display: none; }
+}
+/* Empresas: misma ficha en franja propia, a la izquierda del botón "Ver de cerca" */
+.showcase__media:has(.card__ficha) img { padding-bottom: 2.7rem; }
+.showcase__media .card__ficha { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .05rem .55rem; left: .6rem; bottom: .6rem;
+  width: max-content; max-width: calc(100% - 9.5rem); padding: .2rem .65rem; border-radius: 999px; background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); border: 1px solid rgba(0, 0, 0, .12); }
+.showcase__media .card__ficha span { white-space: nowrap; font-size: .62rem; line-height: 1.35; }
+@media (max-width: 700px) {
+  .card__media .card__ficha { left: .4rem; transform: none; max-width: calc(100% - 2.9rem); justify-content: flex-start; gap: 0 .45rem; padding: .18rem .5rem; border-radius: 10px; }
+  .card__media .card__ficha span { font-size: .58rem; }
+  .card__media:has(.card__ficha) img { top: .5rem; bottom: 3rem; max-height: calc(100% - 3.5rem); }
+}
