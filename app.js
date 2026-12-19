@@ -39,6 +39,8 @@
       desc: 'Réplica de la Copa Intercontinental con esfera dorada, columnas espejadas y base con escudos.' },
     { id: 'copa-del-rey', orden: 12, name: 'Copa del Rey Réplica', category: 'internacional', img: 'img/copa-del-rey.jpg', thumb: 'img/thumbs/copa-del-rey.jpg', tags: [],
       desc: 'Réplica artesanal plateada de terminación espejo con escudo esmaltado y base de madera lustrada con placas históricas personalizables.' },
+    { id: 'recopa', orden: 13, name: 'Recopa Sudamericana Réplica', category: 'internacional', img: 'img/recopa.jpg', thumb: 'img/thumbs/recopa.jpg', tags: [],
+      desc: 'Réplica de la Recopa Sudamericana con pelota dorada, columna con aletas doradas y plateadas, y base de madera escalonada con escudo y placa grabada.' },
     { id: 'trofeo-futbol-columnas', orden: 20, name: 'Trofeo de Fútbol con Columnas', category: 'futbol', img: 'img/disciplinas/futbol.jpg', thumb: 'img/disciplinas/futbol-mini.jpg', tags: [],
       desc: 'Trofeo de fútbol con figura de jugador en chilena sobre columnas, base de madera y placa grabada a medida.' },
     { id: 'trofeo-futbol-jugador', orden: 21, name: 'Trofeo de Fútbol con Jugador', category: 'futbol', img: 'img/disciplinas/futbol-2.jpg', thumb: 'img/disciplinas/futbol-2-mini.jpg', tags: [],
@@ -134,6 +136,7 @@
     'suruga-bank':               { material: 'Metal', altura: '38 cm', base: '14 cm' }, // Copa Suruga Bank
     'intercontinental':          { material: 'Metal', altura: '40 cm', base: '14 cm' }, // Copa Intercontinental
     'copa-del-rey':              { material: 'Metal', altura: '50 cm', base: '17 cm' }, // Copa del Rey Réplica
+    'recopa':                    { material: 'Metal' }, // Recopa Sudamericana Réplica
     'trofeo-futbol-columnas':    { material: 'Metal', altura: '55 cm', base: '20 cm' }, // Trofeo de Fútbol con Columnas
     'trofeo-futbol-jugador':     { material: 'Metal', altura: '42 cm', base: '11 cm' }, // Trofeo de Fútbol con Jugador
     'trofeo-futbol-balon':       { material: 'Metal', altura: '48 cm', base: '18 cm' }, // Trofeo de Fútbol con Balón Dorado
