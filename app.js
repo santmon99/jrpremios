@@ -49,7 +49,7 @@
       desc: 'Trofeo plateado espejo con esfera sostenida por cuatro columnas curvas, sobre base de madera y metal con placa grabada a medida.' },
     { id: 'copa-futbol-pelota-dorada', orden: 24, name: 'Copa de Fútbol con Pelota Dorada', category: 'futbol', img: 'img/disciplinas/futbol-5.jpg', thumb: 'img/disciplinas/futbol-5-mini.jpg', tags: [],
       desc: 'Copa dorada con pelota de fútbol en la tapa, sobre base de madera, disponible en tres tamaños. Ideal para ligas y torneos, con placa grabada.' },
-    { id: 'medallas', orden: 30, name: 'Medallas 30, 40, 50 y 60 mm', category: 'medallas', img: 'img/disciplinas/medallas-todas.jpg', thumb: 'img/disciplinas/medallas-todas-mini.jpg', tags: [],
+    { id: 'medallas', orden: 30, name: 'Medallas 30, 40, 50 y 60 mm', category: 'medallas', img: 'img/disciplinas/medallas-vinilo.jpg', thumb: 'img/disciplinas/medallas-vinilo-mini.jpg', tags: [],
       desc: 'Medallas en cuatro tamaños estándar, de 30, 40, 50 y 60 mm de diámetro, en terminación dorada, plateada o bronce, con impresión a todo color del escudo, logo o diseño del torneo. También lisas para grabar, y a medida en el tamaño que necesites.' },
     { id: 'copas-golf', orden: 40, name: 'Copas de Golf Cromadas', category: 'golf', img: 'img/disciplinas/golf-copas.jpg', thumb: 'img/disciplinas/golf-copas-mini.jpg', tags: [],
       desc: 'Copas en metal cromado terminación espejo sobre base de madera, en dos modelos y tres tamaños cada uno para premiar cada posición del torneo, con placa grabada.' },
