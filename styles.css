@@ -1511,3 +1511,12 @@ button.line__thumb { padding: 0; cursor: zoom-in; }
   .card__media .card__ficha span { font-size: .58rem; }
   .card__media:has(.card__ficha) img { top: .5rem; bottom: 3rem; max-height: calc(100% - 3.5rem); }
 }
+
+/* Vitrina: foto centrada en el recuadro. Sin aviso ni control de zoom, la
+   ficha baja al pie y la foto deja el mismo margen arriba y abajo. */
+.vitrina__ficha { bottom: .9rem; }
+.vitrina__stage:has(.vitrina__ficha:not([hidden])):not(.is-zoomed) #vitrinaImg { top: 3rem; bottom: 3rem; height: calc(100% - 6rem); max-height: none; }
+@media (max-width: 700px) {
+  .vitrina__ficha { bottom: .7rem; }
+  .vitrina__stage:has(.vitrina__ficha:not([hidden])):not(.is-zoomed) #vitrinaImg { top: 3.4rem; bottom: 3.4rem; height: calc(100% - 6.8rem); }
+}

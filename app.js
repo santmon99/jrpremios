@@ -694,8 +694,8 @@
     el.vImg.style.setProperty('--z', z);
     if (z === 1) { el.vImg.style.setProperty('--px', '50%'); el.vImg.style.setProperty('--py', '50%'); }
     else if (x !== undefined) panTo(x, y);
-    el.vZoom.textContent = `${z}x`;
-    el.vHint.textContent = z > 1 ? 'Mové el dedo o el mouse para recorrer la pieza' : 'Tocá la foto para ver los detalles';
+    if (el.vZoom) el.vZoom.textContent = `${z}x`;
+    if (el.vHint) el.vHint.textContent = z > 1 ? 'Mové el dedo o el mouse para recorrer la pieza' : 'Tocá la foto para ver los detalles';
   }
   function panTo(x, y) {
     const r = el.vStage.getBoundingClientRect();
