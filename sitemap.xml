@@ -40,4 +40,28 @@
     <image:image><image:loc>https://jrpremio.com.ar/img/suruga-bank.jpg</image:loc></image:image>
     <image:image><image:loc>https://jrpremio.com.ar/img/taller.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://jrpremio.com.ar/trofeos-futbol/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jrpremio.com.ar/medallas/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jrpremio.com.ar/trofeos-basquet/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jrpremio.com.ar/premios-institucionales/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
