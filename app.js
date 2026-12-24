@@ -204,7 +204,14 @@
 
   const media = (p, src = p.thumb) => `
     <div class="placeholder" aria-hidden="true"><svg viewBox="0 0 120 160"><use href="#trophy"/></svg></div>
-    <img src="${src}" alt="${p.name}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.remove()">`;
+    <img src="${src}" alt="${p.name}" loading="lazy" decoding="async" data-foto>`;
+
+  // Fotos: aparecen al cargar y se quitan si fallan (queda el trofeo de reemplazo).
+  // Se maneja acá, y no con onload/onerror en el HTML, para que la política de seguridad (CSP) no lo bloquee.
+  const FOTO = 'img[data-foto], img[onerror]';
+  document.addEventListener('load', e => { if (e.target.matches?.(FOTO)) e.target.classList.add('is-loaded'); }, true);
+  document.addEventListener('error', e => { if (e.target.matches?.(FOTO)) e.target.remove(); }, true);
+  document.querySelectorAll(FOTO).forEach(img => { if (img.complete && img.naturalWidth) img.classList.add('is-loaded'); });
 
   /* ---------- Estado ---------- */
   const state = { filter: 'all', cart: loadCart() };
@@ -212,7 +219,10 @@
   function loadCart() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      return Object.fromEntries(Object.entries(raw).filter(([id, q]) => byId(id) && q > 0));
+      // Lo guardado en el navegador se puede alterar: solo se aceptan modelos del catálogo y cantidades enteras de 1 a 99
+      return Object.fromEntries(Object.entries(raw)
+        .filter(([id, q]) => byId(id) && Number.isInteger(q) && q > 0)
+        .map(([id, q]) => [id, Math.min(q, 99)]));
     } catch { return {}; }
   }
   function saveCart() {
